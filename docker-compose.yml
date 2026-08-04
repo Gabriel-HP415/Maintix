@@ -1,0 +1,250 @@
+# Maintix — production Docker Compose.
+# Bring up the entire stack with:  docker compose up -d --build
+# Wipe state (incl. data) with:    docker compose down -v
+#
+# All secrets / hosts / credentials live in `.env` (see .env.example).
+# A sane default `.env` is generated automatically on first run if missing.
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-restart: &restart-policy
+  restart: unless-stopped
+
+services:
+  # ───────────────────────── Postgres ─────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: maintix-postgres
+    <<: *restart-policy
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB}
+      POSTGRES_USER:     ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - maintix-net
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  # ─────────────────────────── Redis ──────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: maintix-redis
+    <<: *restart-policy
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redisdata:/data
+    networks:
+      - maintix-net
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  # ─────────────────────────── MinIO ──────────────────────────
+  minio:
+    image: minio/minio:RELEASE.2025-09-07T16-13-09Z
+    container_name: maintix-minio
+    <<: *restart-policy
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER:     ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    volumes:
+      - miniodata:/data
+    networks:
+      - maintix-net
+    ports:
+      - "${MINIO_API_HOST_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_HOST_PORT:-9001}:9001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  # Idempotent bucket bootstrap — runs once per `up`
+  minio-init:
+    image: minio/mc:RELEASE.2025-08-13T08-35-41Z
+    container_name: maintix-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    networks:
+      - maintix-net
+    restart: "no"
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD} &&
+      (mc mb -p local/${MINIO_BUCKET} || true) &&
+      mc anonymous set download local/${MINIO_BUCKET} || true &&
+      echo 'MinIO bucket ready: ${MINIO_BUCKET}'
+      "
+    logging: *default-logging
+
+  # ──────────────────── Spring Boot backend ───────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        BUILDKIT_INLINE_CACHE: 1
+    image: maintix-backend:latest
+    container_name: maintix-backend
+    <<: *restart-policy
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    environment:
+      # ── Spring / App ──────────────────────────────────────
+      SPRING_PROFILES_ACTIVE:      ${SPRING_PROFILES_ACTIVE:-prod}
+      SERVER_PORT:                 ${SERVER_PORT:-8080}
+      JAVA_TOOL_OPTIONS:           ${JAVA_TOOL_OPTIONS:--XX:MaxRAMPercentage=75.0}
+      # ── Database ──────────────────────────────────────────
+      SPRING_DATASOURCE_URL:       jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      SPRING_DATASOURCE_USERNAME:  ${POSTGRES_USER}
+      SPRING_DATASOURCE_PASSWORD:  ${POSTGRES_PASSWORD}
+      # ── Redis ─────────────────────────────────────────────
+      SPRING_REDIS_HOST:           redis
+      SPRING_REDIS_PORT:           6379
+      # ── MinIO ─────────────────────────────────────────────
+      MINIO_ENDPOINT:              http://minio:9000
+      MINIO_ACCESS_KEY:            ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY:            ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET:                ${MINIO_BUCKET}
+      # ── JWT ───────────────────────────────────────────────
+      JWT_SECRET:                  ${JWT_SECRET}
+      JWT_ACCESS_TTL_MIN:          ${JWT_ACCESS_TTL_MIN:-15}
+      JWT_REFRESH_TTL_DAYS:        ${JWT_REFRESH_TTL_DAYS:-14}
+      # ── CORS ──────────────────────────────────────────────
+      CORS_ALLOWED_ORIGINS:        ${CORS_ALLOWED_ORIGINS}
+      # ── Mail (optional) ──────────────────────────────────
+      SPRING_MAIL_HOST:            ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT:            ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME:        ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD:        ${SPRING_MAIL_PASSWORD:-}
+      # ── Logging ───────────────────────────────────────────
+      LOGGING_LEVEL_ROOT:          INFO
+    networks:
+      - maintix-net
+    ports:
+      - "${BACKEND_HOST_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+    # Share JVM dump dir with host for triage
+    volumes:
+      - backend-tmp:/app/tmp
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+  # ──────────────────────── React / Nginx ─────────────────────
+  frontend:
+    build:
+      context: ./frontend/app
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    image: maintix-frontend:latest
+    container_name: maintix-frontend
+    <<: *restart-policy
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - maintix-net
+    ports:
+      - "${FRONTEND_HOST_PORT:-5173}:80"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+  # ─────────────────────────── pgAdmin ────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: maintix-pgadmin
+    <<: *restart-policy
+    profiles: ["tools"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL:    ${PGADMIN_DEFAULT_EMAIL:-admin@maintix.io}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+      PGADMIN_LISTEN_PORT:      80
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - maintix-net
+    ports:
+      - "${PGADMIN_HOST_PORT:-5050}:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://localhost/misc/ping | grep -q 'PING'"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    logging: *default-logging
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  pgdata:
+    name: maintix_pgdata
+  redisdata:
+    name: maintix_redisdata
+  miniodata:
+    name: maintix_miniodata
+  pgadmin-data:
+    name: maintix_pgadmin
+  backend-tmp:
+    name: maintix_backend_tmp
+
+networks:
+  maintix-net:
+    name: maintix-net
+    driver: bridge

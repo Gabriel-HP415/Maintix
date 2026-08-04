@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintix - User Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface-variant": "#434655",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "surface": "#f7f9fb",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-container": "#eceef0",
+                    "secondary": "#575e70",
+                    "on-secondary-container": "#5c6274",
+                    "tertiary-fixed": "#ffdbcd",
+                    "surface-container-high": "#e6e8ea",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "tertiary-fixed-dim": "#ffb596",
+                    "text-secondary": "#6B7280",
+                    "on-tertiary-container": "#ffede6",
+                    "danger": "#DC2626",
+                    "inverse-on-surface": "#eff1f3",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "on-primary-fixed": "#00174b",
+                    "on-surface": "#191c1e",
+                    "secondary-container": "#d9dff5",
+                    "primary-hover": "#1D4ED8",
+                    "inverse-primary": "#b4c5ff",
+                    "text-primary": "#111827",
+                    "on-tertiary-fixed": "#360f00",
+                    "surface-variant": "#e0e3e5",
+                    "surface-tint": "#0053db",
+                    "surface-container-lowest": "#ffffff",
+                    "warning": "#F59E0B",
+                    "secondary-fixed": "#dce2f7",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#7d2d00",
+                    "on-secondary-fixed": "#141b2b",
+                    "surface-bright": "#f7f9fb",
+                    "on-secondary": "#ffffff",
+                    "inverse-surface": "#2d3133",
+                    "outline-variant": "#c3c6d7",
+                    "outline": "#737686",
+                    "on-primary-container": "#eeefff",
+                    "error": "#ba1a1a",
+                    "primary-fixed": "#dbe1ff",
+                    "on-secondary-fixed-variant": "#404758",
+                    "sidebar-bg": "#111827",
+                    "primary-container": "#2563eb",
+                    "background": "#f7f9fb",
+                    "on-error-container": "#93000a",
+                    "tertiary": "#943700",
+                    "on-primary": "#ffffff",
+                    "border-subtle": "#E5E7EB",
+                    "success": "#16A34A",
+                    "tertiary-container": "#bc4800",
+                    "primary": "#004ac6",
+                    "info": "#0EA5E9",
+                    "on-background": "#191c1e",
+                    "surface-dim": "#d8dadc",
+                    "surface-container-highest": "#e0e3e5"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "24px",
+                    "gutter": "16px",
+                    "container-margin": "24px",
+                    "stack-md": "16px",
+                    "base": "4px",
+                    "stack-sm": "8px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "caption": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+          font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md text-body-md h-screen overflow-hidden flex">
+<!-- SideNavBar (from JSON) -->
+<nav class="hidden md:flex flex-col h-full bg-sidebar-bg text-primary font-body-md text-body-md fixed left-0 top-0 h-screen w-60 border-r border-outline-variant shadow-sm z-50">
+<div class="px-6 py-6 border-b border-white/10">
+<h1 class="font-headline-sm text-headline-sm font-bold text-white tracking-tight">Maintix</h1>
+<p class="font-caption text-caption text-text-secondary mt-1">Enterprise CMMS</p>
+</div>
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<!-- Inactive items -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+                        Equipment
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">build</span>
+                        Maintenance
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+                        Work Orders
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+                        Inventory
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+                        Departments
+                    </a>
+</li>
+<!-- ACTIVE ITEM (Employees matches User Management intent) -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary bg-white/5 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+                        Employees
+                    </a>
+</li>
+<!-- Remaining inactive items -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                        Reports
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+                        Notifications
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+<div class="p-4 border-t border-white/10">
+<button class="w-full bg-primary-container text-white font-button text-button py-2 rounded flex items-center justify-center gap-2 hover:bg-primary-hover transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Work Order
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col md:ml-60 w-full md:w-[calc(100%-240px)] bg-background">
+<!-- TopNavBar (from JSON) -->
+<header class="bg-surface dark:bg-background text-primary font-label-md text-label-md fixed w-full md:w-[calc(100%-240px)] top-0 shadow-sm transition-all duration-200 flex justify-between items-center h-16 px-gutter z-40">
+<!-- Left: Search (on_left configuration) -->
+<div class="flex-1 max-w-md">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-border-subtle rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-body-md text-body-md" placeholder="Search Maintix..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions -->
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-low text-text-secondary border border-border-subtle font-button text-button px-4 py-2 rounded-lg hover:bg-surface-container transition-colors hidden sm:block">
+                    Quick Create
+                </button>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors hidden sm:block"><span class="material-symbols-outlined text-[22px]">mail</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors hidden sm:block"><span class="material-symbols-outlined text-[22px]">contrast</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors hidden sm:block"><span class="material-symbols-outlined text-[22px]">language</span></button>
+</div>
+<div class="h-8 w-px bg-border-subtle mx-2"></div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of an industrial manager in a bright, modern office setting. The lighting is soft and neutral, enhancing a clean corporate aesthetic. High resolution, 8k, realistic rendering, suitable for an enterprise software avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuVTU3OrU-On42ctlgrKSh9IE30acspASenF8x-yBizeWcXGrh-bXXTayL8e4hwM_cQo56iKPtqoBdIdAUTpCXDVTS89kIXRMPHo0EfOSVeNGcQrdSE0et8h47kAPNM_h91ZpMFuMyYmIZFROsLBW7zfuikZfl0BlRqo4DsQapYr-bK6GD4W4ltskqh-bN7fuOmpaFHrrNet4g4P8t3OMI49GwB9GuFAzXdnqvqdHQGEZAT8Mk-BZPJQ"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Canvas -->
+<main class="flex-1 mt-16 p-gutter md:p-container-margin overflow-y-auto">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-stack-lg gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">User Management</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Manage employee access, roles, and system permissions.</p>
+</div>
+<button class="bg-primary-container text-white font-button text-button px-4 py-2 rounded-lg hover:bg-primary-hover transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+                    Add User
+                </button>
+</div>
+<!-- Custom Tabs (JavaScript handled below) -->
+<div class="border-b border-border-subtle mb-stack-lg flex gap-6">
+<button class="pb-3 font-label-md text-label-md text-primary border-b-2 border-primary font-bold transition-all" id="tab-users" onclick="switchTab('users')">
+                    Users List
+                </button>
+<button class="pb-3 font-label-md text-label-md text-text-secondary hover:text-text-primary transition-all border-b-2 border-transparent" id="tab-roles" onclick="switchTab('roles')">
+                    Roles &amp; Permissions
+                </button>
+</div>
+<!-- ==================== USERS TAB CONTENT ==================== -->
+<div class="block" id="content-users">
+<!-- Filter/Action Bar -->
+<div class="flex flex-col sm:flex-row justify-between gap-4 mb-4">
+<div class="flex gap-2 w-full sm:w-auto">
+<div class="relative w-full sm:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 bg-white border border-border-subtle rounded-md font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Search users..." type="text"/>
+</div>
+<button class="px-3 py-1.5 bg-white border border-border-subtle rounded-md text-text-secondary hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+</div>
+</div>
+<!-- Users Data Table (Card) -->
+<div class="bg-white rounded-[12px] border border-border-subtle shadow-[0px_4px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-[#F1F5F9] border-b border-border-subtle font-label-md text-label-md text-text-secondary">
+<th class="px-4 py-3 font-medium">User</th>
+<th class="px-4 py-3 font-medium">Role</th>
+<th class="px-4 py-3 font-medium">Department</th>
+<th class="px-4 py-3 font-medium">Status</th>
+<th class="px-4 py-3 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-text-primary divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2"> <!-- Compact mode py-2 -->
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A bright, high-contrast portrait of a female maintenance supervisor in a modern industrial setting. Minimalist white hard hat visible, soft diffused lighting. Enterprise software UI aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr0fDt-P2BIeIuYUZBP9xtydkQlplZJLaMmz4qiCTfDhImQw6FiUyMnHa3HN9xj5mu-0eCeQEEu3Eok-5ma-8YY9eBNlQCJWgmVF498QbyWnygBXkCg4LeHN5lLTkk7BqbvE-hkSC0yJa15UBz8yXQNsFn3PFWhcOAHhPYXNz8IPK2DTbwNyR58t6aJRuhHvDYOjZ3WUo8OJPCZUB64l1DF9VDvwRf8R_W2NY6rmwRzosJsNZFfIk3Ew"/>
+</div>
+<div>
+<div class="font-medium">Sarah Jenkins</div>
+<div class="text-text-secondary text-caption">s.jenkins@maintix.com</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-caption font-medium bg-primary-fixed text-on-primary-fixed">Admin</span>
+</td>
+<td class="px-4 py-2">Operations</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-success/10 text-success">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="px-4 py-2 text-right text-text-secondary">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:text-danger transition-colors ml-1"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0 text-center leading-8 font-semibold text-primary">
+                                                MR
+                                            </div>
+<div>
+<div class="font-medium">Marcus Rodriguez</div>
+<div class="text-text-secondary text-caption">m.rodriguez@maintix.com</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-caption font-medium bg-surface-container-high text-on-surface">Technician</span>
+</td>
+<td class="px-4 py-2">Electrical</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-success/10 text-success">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+                                            Active
+                                        </span>
+</td>
+<td class="px-4 py-2 text-right text-text-secondary">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:text-danger transition-colors ml-1"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors opacity-75">
+<td class="px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant flex-shrink-0">
+<img class="w-full h-full object-cover grayscale" data-alt="A black and white or desaturated professional portrait of a male contractor. Simple, clean background, neutral lighting, matching a sophisticated tech dashboard style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5-zndX2mT8T3JfP3iB0-A7FdkAkPJ_Q8aGVpnI4emulOg_0m8RYmyvvirQ0gUy8Ru0SduXkENq1a08RdkxRU2Kudz8VdYDf65LhnR-g4BXA5wrDSBhZw1otKCGAcV_0C_qjY76Zm5xeKBZ32dIfamB898HrSbOJZ8IzoYzI_2ardTLoneX1BxOkoCXFuCJOoMkiR6PlbXz0yZTfRNvnuqLNhbR_0XxiyI_FGasrBO5ur2vTxjsQPXaw"/>
+</div>
+<div>
+<div class="font-medium">David Chen</div>
+<div class="text-text-secondary text-caption">d.chen@contractor.com</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-caption font-medium bg-surface-variant text-text-secondary">Viewer</span>
+</td>
+<td class="px-4 py-2">External</td>
+<td class="px-4 py-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-caption font-medium bg-surface-variant text-text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                            Inactive
+                                        </span>
+</td>
+<td class="px-4 py-2 text-right text-text-secondary">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="p-1 hover:text-danger transition-colors ml-1"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination (simplified) -->
+<div class="px-4 py-3 border-t border-border-subtle bg-surface-container-lowest flex items-center justify-between font-caption text-caption text-text-secondary">
+<span>Showing 1 to 3 of 42 users</span>
+<div class="flex gap-1">
+<button class="px-2 py-1 border border-border-subtle rounded hover:bg-surface-container-low disabled:opacity-50" disabled="">Prev</button>
+<button class="px-2 py-1 border border-border-subtle rounded bg-primary text-white">1</button>
+<button class="px-2 py-1 border border-border-subtle rounded hover:bg-surface-container-low">2</button>
+<button class="px-2 py-1 border border-border-subtle rounded hover:bg-surface-container-low">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== ROLES & PERMISSIONS TAB CONTENT ==================== -->
+<div class="hidden" id="content-roles">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Role Access Matrix</h3>
+<div class="flex gap-2">
+<select class="bg-white border border-border-subtle rounded-md text-body-md font-body-md py-1.5 pl-3 pr-8 focus:ring-2 focus:ring-primary focus:border-transparent">
+<option>Admin Role</option>
+<option>Technician Role</option>
+<option>Viewer Role</option>
+</select>
+<button class="bg-white border border-border-subtle text-text-primary font-button text-button px-3 py-1.5 rounded-md hover:bg-surface-container-low transition-colors">
+                            Save Changes
+                        </button>
+</div>
+</div>
+<div class="bg-white rounded-[12px] border border-border-subtle shadow-[0px_4px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-[#F1F5F9] border-b border-border-subtle font-label-md text-label-md text-text-secondary">
+<th class="px-6 py-4 font-medium w-1/3">Feature Module</th>
+<th class="px-4 py-4 font-medium text-center">View</th>
+<th class="px-4 py-4 font-medium text-center">Create</th>
+<th class="px-4 py-4 font-medium text-center">Edit</th>
+<th class="px-4 py-4 font-medium text-center">Delete</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-text-primary divide-y divide-border-subtle">
+<!-- Feature Group: Equipment -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">precision_manufacturing</span>
+                                        Equipment &amp; Assets
+                                    </div>
+<div class="text-caption text-text-secondary mt-0.5">Manage machinery and physical assets.</div>
+</td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+</tr>
+<!-- Feature Group: Work Orders -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">assignment</span>
+                                        Work Orders
+                                    </div>
+<div class="text-caption text-text-secondary mt-0.5">Task assignments and maintenance logging.</div>
+</td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+</tr>
+<!-- Feature Group: Inventory -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">inventory_2</span>
+                                        Inventory &amp; Parts
+                                    </div>
+<div class="text-caption text-text-secondary mt-0.5">Stock levels and procurement requests.</div>
+</td>
+<td class="px-4 py-4 text-center"><input checked="" class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+<td class="px-4 py-4 text-center"><input class="w-4 h-4 text-primary border-outline rounded focus:ring-primary cursor-pointer" type="checkbox"/></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 bg-surface-container-low border border-border-subtle p-4 rounded-[12px] flex items-start gap-3">
+<span class="material-symbols-outlined text-info mt-0.5">info</span>
+<div class="text-caption font-caption text-on-surface-variant">
+<strong>Note on Inheritance:</strong> Modifying permissions here affects all users currently assigned to the "Admin Role". To create custom overrides for specific individuals, use the user details panel from the Users List tab.
+                    </div>
+</div>
+</div>
+</main>
+</div>
+<!-- Simple Tab Switching Logic -->
+<script>
+        function switchTab(tabId) {
+            // Get elements
+            const tabUsers = document.getElementById('tab-users');
+            const tabRoles = document.getElementById('tab-roles');
+            const contentUsers = document.getElementById('content-users');
+            const contentRoles = document.getElementById('content-roles');
+
+            // Reset styles (make inactive)
+            const inactiveClasses = ['text-text-secondary', 'border-transparent'];
+            const activeClasses = ['text-primary', 'border-primary', 'font-bold'];
+
+            tabUsers.classList.remove(...activeClasses);
+            tabUsers.classList.add(...inactiveClasses);
+            
+            tabRoles.classList.remove(...activeClasses);
+            tabRoles.classList.add(...inactiveClasses);
+
+            // Hide content
+            contentUsers.classList.add('hidden');
+            contentRoles.classList.add('hidden');
+
+            // Set active
+            if (tabId === 'users') {
+                tabUsers.classList.remove(...inactiveClasses);
+                tabUsers.classList.add(...activeClasses);
+                contentUsers.classList.remove('hidden');
+            } else {
+                tabRoles.classList.remove(...inactiveClasses);
+                tabRoles.classList.add(...activeClasses);
+                contentRoles.classList.remove('hidden');
+            }
+        }
+    </script>
+</body></html>

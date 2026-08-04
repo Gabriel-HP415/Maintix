@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintix - Inventory Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container": "#eceef0",
+                        "secondary": "#575e70",
+                        "on-secondary-container": "#5c6274",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "text-secondary": "#6B7280",
+                        "on-tertiary-container": "#ffede6",
+                        "danger": "#DC2626",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "on-primary-fixed": "#00174b",
+                        "on-surface": "#191c1e",
+                        "secondary-container": "#d9dff5",
+                        "primary-hover": "#1D4ED8",
+                        "inverse-primary": "#b4c5ff",
+                        "text-primary": "#111827",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#0053db",
+                        "surface-container-lowest": "#ffffff",
+                        "warning": "#F59E0B",
+                        "secondary-fixed": "#dce2f7",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-secondary-fixed": "#141b2b",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "on-primary-container": "#eeefff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#404758",
+                        "sidebar-bg": "#111827",
+                        "primary-container": "#2563eb",
+                        "background": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#943700",
+                        "on-primary": "#ffffff",
+                        "border-subtle": "#E5E7EB",
+                        "success": "#16A34A",
+                        "tertiary-container": "#bc4800",
+                        "primary": "#004ac6",
+                        "info": "#0EA5E9",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-md": "16px",
+                        "base": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .chart-bar-grow {
+            animation: growUp 1s ease-out forwards;
+            transform-origin: bottom;
+        }
+        @keyframes growUp {
+            from { transform: scaleY(0); }
+            to { transform: scaleY(1); }
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-sidebar-bg border-r border-outline-variant shadow-sm flex flex-col z-50">
+<!-- Header -->
+<div class="flex items-center gap-3 p-4 border-b border-white/10">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white tracking-tight">Maintix</h1>
+<p class="font-caption text-caption text-text-secondary">Enterprise CMMS</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto py-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+<span class="font-body-md text-body-md">Equipment</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">build</span>
+<span class="font-body-md text-body-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-body-md text-body-md">Work Orders</span>
+</a>
+<!-- Active State: Inventory -->
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary bg-white/5 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-body-md text-body-md font-semibold">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="font-body-md text-body-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-body-md text-body-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-body-md text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-body-md text-body-md flex-1">Notifications</span>
+<span class="bg-primary-container text-white font-caption text-caption px-1.5 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full bg-primary-container hover:bg-primary-hover text-white font-button text-button py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Work Order
+            </button>
+</div>
+</aside>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 ml-60 w-[calc(100%-240px)] h-16 px-gutter flex justify-between items-center bg-surface border-b border-border-subtle shadow-sm z-40 transition-all duration-200">
+<!-- Search Bar (on_left) -->
+<div class="flex-1 max-w-md">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary transition-colors text-xl">search</span>
+<input class="w-full bg-surface-container-low border border-transparent focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary rounded-lg pl-10 pr-4 py-2 font-body-md text-body-md outline-none transition-all placeholder:text-on-surface-variant" placeholder="Search inventory, SKUs, or locations..." type="text"/>
+</div>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<button class="bg-surface-container-low hover:bg-surface-container-high border border-border-subtle text-text-primary font-button text-button py-1.5 px-4 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+                Quick Create
+                <span class="material-symbols-outlined text-[18px]">arrow_drop_down</span>
+</button>
+<div class="h-6 w-px bg-border-subtle mx-2"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-danger rounded-full border border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">language</span>
+</button>
+<!-- User Avatar -->
+<img class="w-8 h-8 rounded-full ml-2 object-cover border border-border-subtle" data-alt="A small, professional headshot of an industrial maintenance manager in a minimalist studio setting, clean lighting, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRxVDN-QcWE48Y-vSQI_R6smVCXmKFoAAzbE2vDP430Kios1cyG-8S3LGaIKAHi0pcfQf__TCqzomNP_HHBmIQNW47JjK_6HHrwuIh20nPCDPntItWnMQKC-ewzNch03f0IE2WFV0mO4j4yX_46j3Z7XvgnSIgev3chLziVXE3KogYVJfh9RNSFDiimnugt7Y0mPxxmWNpcF4bhFSZ9_x4RjOyMmufFYHxl83wFMuFPWD2db61oWMFzQ"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-60 pt-[88px] p-container-margin flex flex-col gap-stack-lg">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary">Inventory Control</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Real-time stock valuation and parts availability.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-container-lowest border border-border-subtle hover:bg-surface-container-low text-text-primary font-button text-button py-2 px-4 rounded-lg transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span> Export
+                </button>
+<button class="bg-primary-container hover:bg-primary-hover text-white font-button text-button py-2 px-4 rounded-lg transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]">add</span> Receive Stock
+                </button>
+</div>
+</div>
+<!-- Top KPI Cards (Bento Grid) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-stack-md">
+<!-- Total Value -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle relative overflow-hidden group hover:-translate-y-0.5 transition-transform">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/5 rounded-full blur-xl group-hover:bg-primary/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-surface-container-low text-on-surface-variant">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="flex items-center gap-1 font-label-md text-label-md text-success bg-success/10 px-2 py-0.5 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> 2.4%
+                    </span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Total Inventory Value</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">$1.2M</h3>
+</div>
+</div>
+<!-- Low Stock -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle relative overflow-hidden group hover:-translate-y-0.5 transition-transform">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-warning/5 rounded-full blur-xl group-hover:bg-warning/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-warning/10 text-warning">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="flex items-center gap-1 font-label-md text-label-md text-danger bg-danger/10 px-2 py-0.5 rounded text-xs">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +3
+                    </span>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Low Stock Items</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">14</h3>
+</div>
+</div>
+<!-- Out of Stock -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle relative overflow-hidden group hover:-translate-y-0.5 transition-transform">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-danger/5 rounded-full blur-xl group-hover:bg-danger/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-danger/10 text-danger">
+<span class="material-symbols-outlined">error</span>
+</div>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Out of Stock</p>
+<h3 class="font-headline-lg text-headline-lg text-danger">5</h3>
+</div>
+</div>
+<!-- Incoming Shipments -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle relative overflow-hidden group hover:-translate-y-0.5 transition-transform">
+<div class="absolute -right-6 -top-6 w-24 h-24 bg-info/5 rounded-full blur-xl group-hover:bg-info/10 transition-colors"></div>
+<div class="flex justify-between items-start mb-4 relative z-10">
+<div class="p-2 rounded-lg bg-info/10 text-info">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+</div>
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-surface-variant mb-1">Incoming Shipments</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary">8</h3>
+</div>
+</div>
+</div>
+<!-- Secondary Grid: Charts & Suppliers -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg">
+<!-- Main Chart Area (Stock Level Trends) -->
+<div class="col-span-1 lg:col-span-2 bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle flex flex-col">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Stock Level Trends</h3>
+<select class="bg-surface-container-low border-transparent rounded text-body-md py-1 pl-2 pr-8 focus:ring-primary focus:border-primary">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<!-- Chart Visual Mockup (CSS Based) -->
+<div class="flex-1 min-h-[200px] flex items-end gap-2 sm:gap-4 justify-between mt-auto px-2 relative pt-8 border-b border-border-subtle pb-2">
+<!-- Grid Lines -->
+<div class="absolute top-0 w-full border-t border-border-subtle/50 border-dashed"></div>
+<div class="absolute top-1/2 w-full border-t border-border-subtle/50 border-dashed"></div>
+<!-- Bars -->
+<div class="w-full bg-primary/20 rounded-t-sm h-[40%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.1s">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[80%] transition-all group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[55%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.2s">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[75%] transition-all group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[45%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.3s">
+<div class="absolute bottom-0 w-full bg-warning rounded-t-sm h-[90%] transition-all group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[70%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.4s">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[60%] transition-all group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[85%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.5s">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[65%] transition-all group-hover:opacity-80"></div>
+</div>
+<div class="w-full bg-primary/20 rounded-t-sm h-[60%] chart-bar-grow relative group cursor-pointer" style="animation-delay: 0.6s">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-[85%] transition-all group-hover:opacity-80"></div>
+</div>
+</div>
+<div class="flex justify-between px-2 pt-2 font-caption text-caption text-on-surface-variant">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+</div>
+</div>
+<!-- Vertical Stack: Distribution & Suppliers -->
+<div class="col-span-1 flex flex-col gap-stack-lg">
+<!-- Category Distribution -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle">
+<h3 class="font-headline-sm text-headline-sm text-text-primary mb-4">Category Value Distribution</h3>
+<div class="flex flex-col gap-4">
+<!-- Mechanical -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-primary"></div> Mechanical</span>
+<span class="text-text-primary">60%</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<!-- Electrical -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-info"></div> Electrical</span>
+<span class="text-text-primary">25%</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-info h-2 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<!-- Consumables -->
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-text-primary flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-secondary"></div> Consumables</span>
+<span class="text-text-primary">15%</span>
+</div>
+<div class="w-full bg-surface-container-low rounded-full h-2">
+<div class="bg-secondary h-2 rounded-full" style="width: 15%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Suppliers -->
+<div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-[0_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle flex-1">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Top Suppliers</h3>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary font-bold">AT</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Apex Technologies</p>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-text-secondary">4.9 Performance</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded bg-info/10 flex items-center justify-center text-info font-bold">IB</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Industrial Bearing Co.</p>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-text-secondary">4.7 Performance</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<div class="flex items-center gap-3 p-2 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer">
+<div class="w-10 h-10 rounded bg-secondary/10 flex items-center justify-center text-secondary font-bold">MF</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-text-primary truncate">Midwest Fasteners</p>
+<div class="flex items-center gap-1 text-warning">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-caption text-caption text-text-secondary">4.5 Performance</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Inventory Data Table (Compact Mode) -->
+<div class="bg-surface-container-lowest rounded-xl border border-border-subtle shadow-[0_4px_12px_rgba(0,0,0,0.05)] overflow-hidden">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center bg-surface">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Inventory Log</h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">filter_list</span>
+<button class="pl-8 pr-3 py-1.5 border border-border-subtle rounded-md font-label-md text-label-md text-text-primary hover:bg-surface-container-low transition-colors bg-white">
+                        Filter Table
+                    </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse whitespace-nowrap">
+<thead>
+<tr class="bg-[#F1F5F9] border-b border-border-subtle">
+<th class="px-4 py-2 font-label-md text-label-md text-on-surface-variant w-10">
+<input class="rounded border-border-subtle text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Part Details</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">SKU / Bin</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant">Category</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant text-right">Stock Level</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant text-center">Status</th>
+<th class="px-4 py-3 font-label-md text-label-md text-on-surface-variant text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-text-primary divide-y divide-border-subtle">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2">
+<input class="rounded border-border-subtle text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="font-label-md">Hydraulic Pump Assembly</div>
+<div class="font-caption text-caption text-text-secondary">Vendor: Apex Tech</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">
+<div>HP-2094</div>
+<div class="font-caption text-caption text-text-secondary">Aisle 4, Bin 12</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">Mechanical</td>
+<td class="px-4 py-2 text-right font-label-md">
+                                12 <span class="font-body-md text-text-secondary text-xs">/ 50 (Min: 15)</span>
+</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-warning/10 text-warning border border-warning/20">
+                                    Low Stock
+                                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:text-primary-hover p-1" title="Order Stock"><span class="material-symbols-outlined text-[18px]">add_shopping_cart</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2">
+<input class="rounded border-border-subtle text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="font-label-md">3-Phase Induction Motor</div>
+<div class="font-caption text-caption text-text-secondary">Vendor: Industrial Bearing Co.</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">
+<div>MT-8831</div>
+<div class="font-caption text-caption text-text-secondary">Aisle 1, Bin 02</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">Electrical</td>
+<td class="px-4 py-2 text-right font-label-md">
+                                0 <span class="font-body-md text-text-secondary text-xs">/ 10 (Min: 2)</span>
+</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-danger/10 text-danger border border-danger/20">
+                                    Out of Stock
+                                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-primary hover:text-primary-hover p-1" title="Order Stock"><span class="material-symbols-outlined text-[18px]">add_shopping_cart</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2">
+<input class="rounded border-border-subtle text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="font-label-md">Industrial Lubricant 5G</div>
+<div class="font-caption text-caption text-text-secondary">Vendor: ChemCorp</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">
+<div>LUB-500</div>
+<div class="font-caption text-caption text-text-secondary">Bulk Storage Area</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">Consumables</td>
+<td class="px-4 py-2 text-right font-label-md">
+                                45 <span class="font-body-md text-text-secondary text-xs">/ 100 (Min: 20)</span>
+</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-success/10 text-success border border-success/20">
+                                    Healthy
+                                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Adjust"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-4 py-2">
+<input class="rounded border-border-subtle text-primary focus:ring-primary w-4 h-4" type="checkbox"/>
+</td>
+<td class="px-4 py-2">
+<div class="font-label-md">Proximity Sensor V2</div>
+<div class="font-caption text-caption text-text-secondary">Vendor: SensoTech Inc.</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">
+<div>SN-221</div>
+<div class="font-caption text-caption text-text-secondary">Aisle 2, Bin 44</div>
+</td>
+<td class="px-4 py-2 text-on-surface-variant">Electrical</td>
+<td class="px-4 py-2 text-right font-label-md">
+                                8 <span class="font-body-md text-text-secondary text-xs">/ 50 (Min: 15)</span>
+</td>
+<td class="px-4 py-2 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-info/10 text-info border border-info/20">
+                                    Incoming (20)
+                                </span>
+</td>
+<td class="px-4 py-2 text-right">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Adjust"><span class="material-symbols-outlined text-[18px]">edit</span></button>
+<button class="text-on-surface-variant hover:text-primary p-1"><span class="material-symbols-outlined text-[18px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="p-3 border-t border-border-subtle flex justify-between items-center bg-[#F1F5F9]/50">
+<span class="font-caption text-caption text-text-secondary">Showing 1 to 4 of 248 items</span>
+<div class="flex gap-1">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low border border-transparent disabled:opacity-50"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<button class="px-2 py-1 rounded bg-surface-container-lowest border border-border-subtle text-text-primary font-caption text-caption font-semibold">1</button>
+<button class="px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low font-caption text-caption">2</button>
+<button class="px-2 py-1 rounded text-on-surface-variant hover:bg-surface-container-low font-caption text-caption">3</button>
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container-low border border-transparent"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

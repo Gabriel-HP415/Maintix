@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintix - Equipment Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#eceef0",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#eeefff",
+                      "on-secondary-fixed": "#141b2b",
+                      "primary-fixed": "#dbe1ff",
+                      "sidebar-bg": "#111827",
+                      "outline-variant": "#c3c6d7",
+                      "tertiary": "#943700",
+                      "secondary-container": "#d9dff5",
+                      "on-secondary-fixed-variant": "#404758",
+                      "on-error": "#ffffff",
+                      "success": "#16A34A",
+                      "primary": "#004ac6",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#5c6274",
+                      "primary-container": "#2563eb",
+                      "warning": "#F59E0B",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface": "#f7f9fb",
+                      "error-container": "#ffdad6",
+                      "border-subtle": "#E5E7EB",
+                      "on-surface-variant": "#434655",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "inverse-surface": "#2d3133",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed": "#360f00",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#0053db",
+                      "surface-container-high": "#e6e8ea",
+                      "text-secondary": "#6B7280",
+                      "surface-dim": "#d8dadc",
+                      "inverse-primary": "#b4c5ff",
+                      "background": "#f7f9fb",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline": "#737686",
+                      "secondary": "#575e70",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "on-surface": "#191c1e",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "info": "#0EA5E9",
+                      "tertiary-container": "#bc4800",
+                      "tertiary-fixed": "#ffdbcd",
+                      "text-primary": "#111827",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-hover": "#1D4ED8",
+                      "secondary-fixed": "#dce2f7",
+                      "on-tertiary-container": "#ffede6",
+                      "surface-variant": "#e0e3e5",
+                      "danger": "#DC2626"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "container-margin": "24px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "button": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "button": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-text-primary h-full overflow-hidden flex font-body-md text-body-md">
+<!-- SideNavBar -->
+<nav class="bg-sidebar-bg font-body-md text-body-md fixed left-0 top-0 h-screen w-60 border-r border-outline-variant shadow-sm flex flex-col z-20 hidden md:flex">
+<div class="p-4 border-b border-white/10 flex items-center gap-3">
+<span class="font-headline-sm text-headline-sm font-bold text-white">Maintix</span>
+</div>
+<div class="px-4 py-3 border-b border-white/10">
+<p class="text-xs text-text-secondary uppercase tracking-wider mb-2">Menu</p>
+</div>
+<div class="flex-1 overflow-y-auto py-2 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary bg-white/5 hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+                Equipment
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+                Maintenance
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                Work Orders
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+                Departments
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+                Employees
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                Notifications
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+<div class="p-4 border-t border-white/10">
+<button class="w-full bg-primary-container text-on-primary py-2 px-4 rounded-lg font-button text-button hover:bg-primary-hover transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                New Work Order
+            </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-60 h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-background font-label-md text-label-md border-b border-border-subtle shadow-sm flex justify-between items-center h-16 px-gutter z-10">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<!-- Breadcrumbs -->
+<nav class="hidden md:flex items-center gap-2 text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">Equipment</a>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">HVAC Systems</a>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-text-primary font-semibold">Chiller Unit C-402</span>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full focus:ring-2 focus:ring-primary text-sm w-64 transition-all duration-200" placeholder="Search equipment..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hidden text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+<button class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="contrast">contrast</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold ml-2 overflow-hidden border border-border-subtle cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A close up professional headshot of an enterprise software user, well lit, neutral background, corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8w2fYvh6u0j5pLOxukP_TmiTbkayDnlNlEju9h76GVkdzeNVFHb8O6xcqiFvwoIXBAhZmQuPOA0aLiH2Fw2yZMdnCW6RtP8cbYadSkc-IwFIDfQUhri_RH2IzvQEZr0rR8NI-HYkhG_Bpn2Y8DgLehIcCDGtKp7t4FjD9dv-VN7j6WGEnY1IwCdH_9WVMflH6Gsg0UYOy75G__yVzUDxB7vqi5DroD6mq0fvtFdvDXZLlfZob1lbiug"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<main class="flex-1 overflow-y-auto p-container-margin bg-background">
+<!-- Hero Section -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle overflow-hidden mb-stack-lg">
+<div class="relative h-64 md:h-80 w-full bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A massive, complex industrial chiller unit in a bright, clean, modern mechanical room. High key lighting, gleaming metal pipes and digital control panels. Corporate industrial aesthetic, professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCO5NQsN8rVX8ExacLAO_5ZVkm5UT1K8j83_GoO_Q2UY7RpLdJfr4pucet50SyuhtxHNOG4PfFw0U9cHl75Gv45Hx2yqe2HRKEg7boBPt9A4C5tIb1PBUaKZB_IcME-eNCKop2Iz9P2ABclffCaycwi2Rr0US7fJxL6fSPlxGaiYZrqJLMxhXk5Q31iBT0gZGNGQu1EU7eb1Ww4xb5Weg2WqohFTSCe6jdZxCzwYr7GUD8CxY4OU0oCTw"/>
+<div class="absolute top-4 right-4 flex gap-2">
+<span class="bg-success/10 text-success border border-success/20 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 backdrop-blur-md bg-white/80">
+<span class="w-2 h-2 rounded-full bg-success"></span>
+                            Operational
+                        </span>
+<span class="bg-warning/10 text-warning border border-warning/20 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 backdrop-blur-md bg-white/80">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+                            PM Due in 14d
+                        </span>
+</div>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
+<h1 class="font-headline-lg text-headline-lg mb-1">Chiller Unit C-402</h1>
+<p class="font-body-lg text-body-lg text-white/80 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                            Roof Plant A, Main Campus
+                        </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between p-4 bg-surface-container-lowest border-t border-border-subtle gap-4">
+<div class="flex gap-6 text-sm">
+<div>
+<span class="text-text-secondary block mb-1">Manufacturer</span>
+<span class="font-semibold text-text-primary">Trane</span>
+</div>
+<div>
+<span class="text-text-secondary block mb-1">Model</span>
+<span class="font-semibold text-text-primary">CVHF-1300</span>
+</div>
+<div>
+<span class="text-text-secondary block mb-1">Serial Number</span>
+<span class="font-mono text-text-primary bg-surface-container-low px-2 py-0.5 rounded">TR-88492-X</span>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-lowest text-text-primary border border-border-subtle py-2 px-4 rounded-lg font-button text-button hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+                            Edit Details
+                        </button>
+<button class="bg-primary-container text-on-primary py-2 px-4 rounded-lg font-button text-button hover:bg-primary-hover transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="build_circle">build_circle</span>
+                            Log Maintenance
+                        </button>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-gutter mb-stack-lg">
+<!-- Health Analytics (Spans 2 cols) -->
+<div class="md:col-span-2 xl:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md flex flex-col h-80">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="monitoring">monitoring</span>
+                            Health &amp; Performance
+                        </h2>
+<select class="bg-surface-container-low border-none rounded text-xs py-1 pl-2 pr-6">
+<option>Last 30 Days</option>
+<option>Last 90 Days</option>
+</select>
+</div>
+<div class="flex-1 w-full bg-surface-container-low rounded-lg relative overflow-hidden flex items-center justify-center border border-border-subtle">
+<span class="text-text-secondary text-sm">Chart Placeholder (WebGL/Canvas)</span>
+</div>
+</div>
+<!-- QR Code & Quick Info -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md flex flex-col items-center justify-center text-center">
+<div class="w-32 h-32 bg-white border-2 border-border-subtle rounded-lg p-2 mb-4">
+<img class="w-full h-full object-contain" data-alt="A crisp, high contrast black and white QR code centered on a white background, industrial aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhDrMUXFNkJ8rh-1M64u-v8n-5wuYD5XGg5OboGLa8yb9D68F1QDJsGRMpJqh6PegvV3nEhWw9b3cY7rHW95OpoSEWUz-sRUa3K5-9Z_6QcjPoUbAoGPNZrh90zmsI3XeBcA-lItNZ6tNV9BiyStN0_TiveQYHMzf7rCEnIjMd_3n4sZZiJ9-7nnaep8UhPJNzad0oO8c_c9a6za-4m9dtT-ibTpyWsyI5CiUdQCWjKcGHTTxSZOOHTg"/>
+</div>
+<h3 class="font-label-md text-label-md text-text-primary mb-1">Asset ID: AST-40291</h3>
+<p class="font-caption text-caption text-text-secondary mb-4">Scan to view mobile record</p>
+<button class="text-primary font-button text-button flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]" data-icon="print">print</span>
+                        Print Label
+                    </button>
+</div>
+<!-- Assigned Personnel -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="engineering">engineering</span>
+                        Primary Technician
+                    </h2>
+<div class="flex items-center gap-4 mb-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-border-subtle bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a diverse male industrial maintenance technician wearing a safety vest and hardhat, clean modern corporate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIhv-4nUhK0jxdmQomBnmjATSOdNmT7e7et-lt4P2OpsbN2YUlRIsc_Y22WM-1NII7s3cbex5BokhMazl8_xk2vY_N3cFemEzUFKq-c7Y1hwX0KtGYwhmdJrbzp0VlSboyI0WfDstaPsORSePvjFn1wlmNcXQzoTJPFuIEKKkE69AiCwSgX4ZsCrymGYNzGBwoYvU9GIO4ujIMsScDusN07uZG1IcsxwZZCMtWGLzWdXWwvSCw761kEA"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-text-primary">Marcus Vance</p>
+<p class="font-caption text-caption text-text-secondary">Lead HVAC Specialist</p>
+</div>
+</div>
+<button class="w-full bg-surface-container-low text-text-primary border border-border-subtle py-2 px-4 rounded-lg font-button text-button hover:bg-surface-variant transition-colors flex items-center justify-center gap-2 text-sm">
+<span class="material-symbols-outlined text-[16px]" data-icon="chat">chat</span>
+                        Message
+                    </button>
+</div>
+</div>
+<!-- Asset Lifecycle Timeline -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md mb-stack-lg">
+<h2 class="font-headline-sm text-headline-sm text-text-primary mb-4 border-b border-border-subtle pb-2">Asset Lifecycle Timeline</h2>
+<div class="relative pl-4 border-l-2 border-surface-container-high ml-2 space-y-6 pt-2">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-success rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Installed</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">2026</h4>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-info rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Quarterly Maintenance</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">Scheduled Maintenance</h4>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-warning rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Bearing Replacement</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">Major Component Replacement</h4>
+</div>
+</div>
+</div>
+<!-- Timeline Item 4 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-info rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Inspection</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">Routine Inspection</h4>
+</div>
+</div>
+</div>
+<!-- Timeline Item 5 -->
+<div class="relative pb-4">
+<div class="absolute -left-[23px] mt-1">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-success border-2 border-white"></span>
+</span>
+</div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Current Status</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">Running</h4>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Layout for Specs and History -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter mb-stack-lg">
+<!-- Specifications -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md">
+<h2 class="font-headline-sm text-headline-sm text-text-primary mb-4 border-b border-border-subtle pb-2">Technical Specifications</h2>
+<div class="grid grid-cols-2 gap-y-4 gap-x-6 text-sm">
+<div>
+<p class="text-text-secondary mb-1">Capacity</p>
+<p class="font-medium text-text-primary">1300 Tons</p>
+</div>
+<div>
+<p class="text-text-secondary mb-1">Refrigerant</p>
+<p class="font-medium text-text-primary">R-123</p>
+</div>
+<div>
+<p class="text-text-secondary mb-1">Voltage</p>
+<p class="font-medium text-text-primary">4160V / 3 Phase</p>
+</div>
+<div>
+<p class="text-text-secondary mb-1">Installation Date</p>
+<p class="font-medium text-text-primary">Oct 15, 2018</p>
+</div>
+<div>
+<p class="text-text-secondary mb-1">Warranty Exp.</p>
+<p class="font-medium text-text-primary text-warning">Oct 15, 2025</p>
+</div>
+<div>
+<p class="text-text-secondary mb-1">Weight</p>
+<p class="font-medium text-text-primary">24,500 lbs</p>
+</div>
+</div>
+<div class="mt-6 border-t border-border-subtle pt-4">
+<h3 class="font-label-md text-label-md text-text-primary mb-3">Documents</h3>
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-border-subtle" href="#">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-sm font-medium text-text-primary flex-1">CVHF-1300_Service_Manual.pdf</span>
+<span class="material-symbols-outlined text-text-secondary text-sm" data-icon="download">download</span>
+</a>
+<a class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container-low transition-colors border border-transparent hover:border-border-subtle" href="#">
+<span class="material-symbols-outlined text-error" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="text-sm font-medium text-text-primary flex-1">Trane_Commercial_Warranty_2018.pdf</span>
+<span class="material-symbols-outlined text-text-secondary text-sm" data-icon="download">download</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Maintenance History / Timeline -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-subtle p-stack-md flex flex-col h-full">
+<div class="flex justify-between items-center mb-4 border-b border-border-subtle pb-2">
+<h2 class="font-headline-sm text-headline-sm text-text-primary">Recent History</h2>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All Logs</a>
+</div>
+<div class="flex-1 relative pl-4 border-l-2 border-surface-container-high ml-2 space-y-6 pt-2">
+<!-- Timeline Item 1 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-success rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Today, 09:30 AM</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary">Quarterly PM Completed</h4>
+<p class="text-sm text-text-secondary mt-1">Filters replaced, condenser tubes punched, oil levels checked. All parameters nominal.</p>
+<div class="mt-2 flex items-center gap-2">
+<div class="w-5 h-5 rounded-full overflow-hidden bg-surface-variant">
+<img class="w-full h-full object-cover" data-alt="Small avatar of a technician, headshot, professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtXP7vUjWqiUXmejbf00_iZHFfnuhN4Qp3Rs4_rjkmTGCbGeQ0ODwf7igBlXCJS93p1l5zkVI6k1fabi-sM85yniwFSq7HXeIwBF4RR2Hx_PjBNSqTOYQIhKtjvZ6hUSsfPN3vtw5rRtKoHZfu61bEEVvpmrhdq4M3b5EPNV1v9q7ORwcgQ-IUMIUVV7DglcqlNwIITtFsQTSdNfgdKz_Pa8wiIHvc0SXQIHUc5fXxQRBHPkV1TsxZyA"/>
+</div>
+<span class="text-xs text-text-primary">Marcus Vance</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="relative">
+<div class="absolute -left-[23px] bg-warning rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Oct 12, 2023</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle">
+<h4 class="font-label-md text-label-md text-text-primary flex items-center gap-2">
+                                        Vibration Alert Investigated
+                                        <span class="bg-warning/10 text-warning px-2 py-0.5 rounded text-[10px] uppercase font-bold">WO-9921</span>
+</h4>
+<p class="text-sm text-text-secondary mt-1">Minor imbalance in compressor motor mounting. Re-torqued bolts to spec.</p>
+</div>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="relative pb-4">
+<div class="absolute -left-[23px] bg-surface-container-high rounded-full w-3 h-3 border-2 border-white mt-1"></div>
+<div>
+<p class="text-xs text-text-secondary mb-1">Sep 01, 2023</p>
+<div class="bg-surface p-3 rounded-lg border border-border-subtle opacity-75">
+<h4 class="font-label-md text-label-md text-text-primary">Annual Shutdown Maintenance</h4>
+<p class="text-sm text-text-secondary mt-1">Full teardown inspection performed by OEM contractor.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

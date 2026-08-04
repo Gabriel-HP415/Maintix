@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintix | Enterprise CMMS Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#eceef0",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#eeefff",
+                        "on-secondary-fixed": "#141b2b",
+                        "primary-fixed": "#dbe1ff",
+                        "sidebar-bg": "#111827",
+                        "outline-variant": "#c3c6d7",
+                        "tertiary": "#943700",
+                        "secondary-container": "#d9dff5",
+                        "on-secondary-fixed-variant": "#404758",
+                        "on-error": "#ffffff",
+                        "success": "#16A34A",
+                        "primary": "#004ac6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#5c6274",
+                        "primary-container": "#2563eb",
+                        "warning": "#F59E0B",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface": "#f7f9fb",
+                        "error-container": "#ffdad6",
+                        "border-subtle": "#E5E7EB",
+                        "on-surface-variant": "#434655",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#2d3133",
+                        "surface-bright": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary-fixed": "#360f00",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "surface-container-high": "#e6e8ea",
+                        "text-secondary": "#6B7280",
+                        "surface-dim": "#d8dadc",
+                        "inverse-primary": "#b4c5ff",
+                        "background": "#f7f9fb",
+                        "on-primary-fixed": "#00174b",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline": "#737686",
+                        "secondary": "#575e70",
+                        "on-background": "#191c1e",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "on-surface": "#191c1e",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "info": "#0EA5E9",
+                        "tertiary-container": "#bc4800",
+                        "tertiary-fixed": "#ffdbcd",
+                        "text-primary": "#111827",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "primary-hover": "#1D4ED8",
+                        "secondary-fixed": "#dce2f7",
+                        "on-tertiary-container": "#ffede6",
+                        "surface-variant": "#e0e3e5",
+                        "danger": "#DC2626"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "gutter": "16px",
+                        "base": "4px",
+                        "container-margin": "24px",
+                        "stack-lg": "24px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "caption": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "button": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "headline-sm": ["Inter", "sans-serif"],
+                        "headline-lg-mobile": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "button": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .dark .glass-panel {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .bg-gradient-modern {
+            background: linear-gradient(135deg, #f0f4f8 0%, #dbe1ff 100%);
+        }
+        .dark .bg-gradient-modern {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+        }
+        
+        /* Floating animation for illustration */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gradient-modern min-h-screen flex items-center justify-center p-4 md:p-8 font-body-md text-text-primary dark:text-on-primary transition-colors duration-300">
+<!-- Dark Mode Toggle -->
+<button class="absolute top-6 right-6 p-2 rounded-full bg-white/20 hover:bg-white/30 dark:bg-black/20 dark:hover:bg-black/30 backdrop-blur-sm transition-all duration-200 z-50 focus:outline-none focus:ring-2 focus:ring-primary-container" id="theme-toggle">
+<span class="material-symbols-outlined dark:hidden block">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span>
+</button>
+<div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-0 rounded-[12px] overflow-hidden shadow-[0px_20px_50px_rgba(0,0,0,0.1)] dark:shadow-[0px_20px_50px_rgba(0,0,0,0.3)] glass-panel relative z-10">
+<!-- Left Side: Login Form -->
+<div class="p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-white/40 dark:bg-black/20 relative z-20">
+<div class="w-full max-w-md mx-auto">
+<!-- Logo & Brand -->
+<div class="mb-10 flex items-center gap-3">
+<img alt="Maintix Logo" class="h-10 w-10 object-contain rounded-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbawoWmMf63N5UDVwsvrKov-rzUUIRFuJg0AFLDCzoEFxDNYZft4L5enwZV0ECu0zK3_CQe5zfpvYHTwWZcKrSFr2kKoBG7OiFW5k2MNHfA6pXF7RNOJh-iHfqPt2vRAiYvBEddODM2k3rDXcS5vS6jcPRLIDOTRwQLpNvlfnyMlgAS0JBO1Q20nP2kZ5thruAHzQf9yKcmHT38iqTcda7wXycstCpzhICIdpY6Ote8xJFWysSS90hUg"/>
+<div>
+<h1 class="font-headline-md text-headline-md text-text-primary dark:text-white">Maintix</h1>
+<p class="font-caption text-caption text-text-secondary dark:text-outline-variant uppercase tracking-wider">Enterprise CMMS</p>
+</div>
+</div>
+<!-- Welcome Text -->
+<div class="mb-8">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-text-primary dark:text-white mb-2">Welcome back</h2>
+<p class="font-body-lg text-body-lg text-text-secondary dark:text-outline-variant">Sign in to access your dashboard, manage work orders, and monitor asset health.</p>
+</div>
+<!-- Form -->
+<form class="space-y-6" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div class="space-y-1">
+<label class="font-label-md text-label-md text-text-primary dark:text-white block" for="email">Email Address</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary dark:text-outline-variant text-[20px]">mail</span>
+</div>
+<input class="w-full pl-10 pr-4 py-2.5 bg-white/60 dark:bg-surface/10 border border-border-subtle dark:border-white/10 rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary-container dark:focus:ring-primary-fixed dark:focus:border-primary-fixed transition-all duration-200 outline-none font-body-md text-body-md text-text-primary dark:text-white placeholder-text-secondary/50 dark:placeholder-white/30" id="email" name="email" placeholder="engineer@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-text-primary dark:text-white block" for="password">Password</label>
+<a class="font-label-md text-label-md text-primary-container hover:text-primary-hover dark:text-primary-fixed dark:hover:text-primary-fixed-dim transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-text-secondary dark:text-outline-variant text-[20px]">lock</span>
+</div>
+<input class="w-full pl-10 pr-10 py-2.5 bg-white/60 dark:bg-surface/10 border border-border-subtle dark:border-white/10 rounded-lg focus:ring-2 focus:ring-primary-container focus:border-primary-container dark:focus:ring-primary-fixed dark:focus:border-primary-fixed transition-all duration-200 outline-none font-body-md text-body-md text-text-primary dark:text-white placeholder-text-secondary/50 dark:placeholder-white/30" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-text-secondary hover:text-text-primary dark:text-outline-variant dark:hover:text-white transition-colors" id="toggle-password" type="button">
+<span class="material-symbols-outlined text-[20px]" id="password-icon">visibility_off</span>
+</button>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="h-4 w-4 rounded border-border-subtle dark:border-white/20 text-primary-container focus:ring-primary-container bg-white/60 dark:bg-surface/10" id="remember" name="remember" type="checkbox"/>
+<label class="ml-2 block font-body-md text-body-md text-text-secondary dark:text-outline-variant" for="remember">
+                            Remember me for 30 days
+                        </label>
+</div>
+<!-- Submit Button -->
+<button class="w-full py-3 px-4 bg-primary-container hover:bg-primary-hover text-white font-button text-button rounded-lg shadow-sm hover:shadow-md transition-all duration-200 flex justify-center items-center gap-2" type="submit">
+                        Sign In
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<div class="mt-8 text-center">
+<p class="font-body-md text-body-md text-text-secondary dark:text-outline-variant">
+                        Need an account? <a class="font-label-md text-label-md text-primary-container hover:text-primary-hover dark:text-primary-fixed dark:hover:text-primary-fixed-dim transition-colors" href="#">Contact Administrator</a>
+</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Illustration / Brand Visuals -->
+<div class="hidden lg:flex relative overflow-hidden bg-white/20 dark:bg-black/10 items-center justify-center p-12">
+<!-- Decorative background elements -->
+<div class="absolute top-0 right-0 -mt-20 -mr-20 w-64 h-64 bg-primary-fixed/30 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen opacity-70"></div>
+<div class="absolute bottom-0 left-0 -mb-20 -ml-20 w-80 h-80 bg-info/20 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen opacity-70"></div>
+<div class="relative z-10 w-full max-w-md animate-float">
+<img class="w-full h-auto object-contain drop-shadow-2xl" data-alt="A highly detailed, modern 3D illustration of an industrial maintenance engineer in high-vis gear examining a glowing holographic schematic of a complex machine component. The scene is lit with cool blue and crisp white studio lighting, emphasizing a clean, technological, and enterprise-grade software environment. The aesthetic is modern, professional, and slightly futuristic, fitting a cutting-edge CMMS SaaS platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGtNVtIRImfn7ny8FbJpKzEeYZZrj_uZx2sTW0pbVRJ0Zqiat-870BADtE7z_Nh5W6jUjpFwbAvVLLZUIT1D2C1owhohX0k0-FEdFbxXnLE9djC_0RdltJ9n3cEAjIbnT4BrjnknHPuZYJtyEAytjHYCsEhzzoMfFhR07XqsO_vY-010F8ByItXQ81319i5XjDhsRshAnOtB16JR59uTtnzLerT1d6rbSirX0-jhDEQYbzUi2jXqN2kw"/>
+</div>
+<!-- Overlay text or badge -->
+<div class="absolute bottom-12 left-12 right-12 glass-panel p-6 rounded-xl border border-white/40 dark:border-white/10 shadow-lg">
+<div class="flex items-start gap-4">
+<div class="p-3 bg-primary-container/10 dark:bg-primary-container/30 rounded-lg">
+<span class="material-symbols-outlined text-primary-container dark:text-primary-fixed">precision_manufacturing</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary dark:text-white mb-1">Precision Maintenance</h3>
+<p class="font-body-md text-body-md text-text-secondary dark:text-outline-variant">Streamline your operations with predictive analytics and intelligent work order routing.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+        // Password Toggle Logic
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        const passwordIcon = document.getElementById('password-icon');
+
+        togglePassword.addEventListener('click', function (e) {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            passwordIcon.textContent = type === 'password' ? 'visibility_off' : 'visibility';
+        });
+
+        // Dark Mode Toggle Logic
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        themeToggleBtn.addEventListener('click', function() {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                htmlElement.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.classList.remove('light');
+                htmlElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Optional: Check local storage for theme preference on load
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+            htmlElement.classList.remove('light');
+        }
+    </script>
+</body></html>

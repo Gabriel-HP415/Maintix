@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Maintix Enterprise Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#eceef0",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#eeefff",
+                      "on-secondary-fixed": "#141b2b",
+                      "primary-fixed": "#dbe1ff",
+                      "sidebar-bg": "#111827",
+                      "outline-variant": "#c3c6d7",
+                      "tertiary": "#943700",
+                      "secondary-container": "#d9dff5",
+                      "on-secondary-fixed-variant": "#404758",
+                      "on-error": "#ffffff",
+                      "success": "#16A34A",
+                      "primary": "#004ac6",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#5c6274",
+                      "primary-container": "#2563eb",
+                      "warning": "#F59E0B",
+                      "on-primary": "#ffffff",
+                      "surface-container-highest": "#e0e3e5",
+                      "surface": "#f7f9fb",
+                      "error-container": "#ffdad6",
+                      "border-subtle": "#E5E7EB",
+                      "on-surface-variant": "#434655",
+                      "surface-container-lowest": "#ffffff",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "inverse-surface": "#2d3133",
+                      "surface-bright": "#f7f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "on-tertiary-fixed": "#360f00",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#0053db",
+                      "surface-container-high": "#e6e8ea",
+                      "text-secondary": "#6B7280",
+                      "surface-dim": "#d8dadc",
+                      "inverse-primary": "#b4c5ff",
+                      "background": "#f7f9fb",
+                      "on-primary-fixed": "#00174b",
+                      "inverse-on-surface": "#eff1f3",
+                      "outline": "#737686",
+                      "secondary": "#575e70",
+                      "on-background": "#191c1e",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "on-surface": "#191c1e",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "info": "#0EA5E9",
+                      "tertiary-container": "#bc4800",
+                      "tertiary-fixed": "#ffdbcd",
+                      "text-primary": "#111827",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "primary-hover": "#1D4ED8",
+                      "secondary-fixed": "#dce2f7",
+                      "on-tertiary-container": "#ffede6",
+                      "surface-variant": "#e0e3e5",
+                      "danger": "#DC2626"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-md": "16px",
+                      "gutter": "16px",
+                      "base": "4px",
+                      "container-margin": "24px",
+                      "stack-lg": "24px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "button": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "button": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f7f9fb;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 bg-sidebar-bg border-r border-outline-variant shadow-sm flex flex-col z-20 transition-transform duration-300 -translate-x-full md:translate-x-0" id="sidebar">
+<!-- Header -->
+<div class="p-gutter border-b border-surface-container/10 flex items-center gap-3">
+<img alt="Maintix Logo" class="w-8 h-8 rounded" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbawoWmMf63N5UDVwsvrKov-rzUUIRFuJg0AFLDCzoEFxDNYZft4L5enwZV0ECu0zK3_CQe5zfpvYHTwWZcKrSFr2kKoBG7OiFW5k2MNHfA6pXF7RNOJh-iHfqPt2vRAiYvBEddODM2k3rDXcS5vS6jcPRLIDOTRwQLpNvlfnyMlgAS0JBO1Q20nP2kZ5thruAHzQf9yKcmHT38iqTcda7wXycstCpzhICIdpY6Ote8xJFWysSS90hUg"/>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white">Maintix</h1>
+<p class="font-caption text-caption text-text-secondary">Enterprise CMMS</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="p-4">
+<button class="w-full bg-primary-container hover:bg-primary-hover text-on-primary font-button text-button py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors active:scale-95 duration-150 shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+                New Work Order
+            </button>
+</div>
+<!-- Navigation -->
+<nav class="flex-1 overflow-y-auto py-2">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary bg-white/5 font-label-md text-label-md active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                        Dashboard
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+                        Equipment
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">build</span>
+                        Maintenance
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">assignment</span>
+                        Work Orders
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                        Inventory
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">groups</span>
+                        Departments
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">badge</span>
+                        Employees
+                    </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                        Reports
+                    </a>
+</li>
+</ul>
+</nav>
+<!-- Bottom Nav Items -->
+<div class="mt-auto pt-2 border-t border-surface-container/10 pb-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">notifications</span>
+                        Notifications
+                        <span class="ml-auto bg-primary-container text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">3</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors font-body-md text-body-md active:scale-95 duration-150 border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined">settings</span>
+                        Settings
+                    </a>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 md:ml-60 transition-all duration-300">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-sm h-16 px-gutter flex justify-between items-center z-10 sticky top-0 border-b border-border-subtle">
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2 rounded-lg hover:bg-surface-container-low" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search (Left) -->
+<div class="flex-1 max-w-md hidden sm:block ml-4 md:ml-0">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary" style="font-size: 20px;">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-border-subtle rounded-lg text-body-md font-body-md focus:outline-none focus:ring-2 focus:ring-primary-container/50 focus:border-primary-container transition-shadow" placeholder="Search equipment, work orders..." type="text"/>
+</div>
+</div>
+<!-- Actions (Right) -->
+<div class="flex items-center gap-4 ml-auto">
+<div class="hidden lg:flex items-center gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">contrast</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-all duration-200 relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<button class="hidden sm:flex bg-white border border-border-subtle hover:bg-surface-container-low text-text-primary font-button text-button py-1.5 px-3 rounded-lg items-center gap-2 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    Quick Create
+                </button>
+<div class="h-8 w-px bg-border-subtle hidden sm:block mx-2"></div>
+<button class="flex items-center gap-2 focus:outline-none rounded-full ring-2 ring-transparent focus:ring-primary-container/30">
+<img class="w-8 h-8 rounded-full object-cover border border-border-subtle" data-alt="A professional headshot of an industrial maintenance manager in a well-lit office, wearing business casual attire. The lighting is soft and natural, conveying a modern, reliable, and approachable demeanor suitable for an enterprise software avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEI3vAZ5rHvQruf2Y7J9BB7Z3ppskrQY0MQIbWfQAJ_dN_cV7rihV-IfvYZOcdR8e3UNTmbA2aQ4sLxfdJAkQLr8oqAvk-gVIkL222A1oVApOop_nbKreAXx4qKop6rttmSLlmlxDuHT0sz2bDgAQd6neocsIvtm1NqTAAOjfVr5lNVKVRUml8L2Rx_RMdW3COa-j2nkY0E_RHDwAkkh29AdC3DVHwH92ZbhL3xMKq-CykE5eU8cVKKw"/>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto p-gutter lg:p-container-margin bg-background">
+<div class="mb-stack-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-text-primary hidden md:block">Dashboard Overview</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-text-primary md:hidden">Dashboard</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Welcome back. Here is the status of your facility.</p>
+</div>
+<div class="flex gap-2">
+<button class="bg-white border border-border-subtle hover:bg-surface-container-low text-text-primary font-button text-button py-2 px-4 rounded-lg flex items-center gap-2 shadow-sm transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">calendar_month</span>
+                        This Month
+                    </button>
+<button class="bg-white border border-border-subtle hover:bg-surface-container-low text-text-primary p-2 rounded-lg shadow-sm transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">filter_list</span>
+</button>
+</div>
+</div>
+<!-- KPI Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-stack-md mb-stack-lg">
+<!-- Total -->
+<div class="bg-white rounded-xl border border-border-subtle p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_25px_rgba(0,0,0,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Equipment</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary mt-1">1,248</h3>
+</div>
+<div class="p-2 bg-primary-fixed/30 rounded-lg text-primary">
+<span class="material-symbols-outlined">precision_manufacturing</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-1 text-success font-caption text-caption">
+<span class="material-symbols-outlined" style="font-size: 16px;">trending_up</span>
+<span>+12 this month</span>
+</div>
+</div>
+<!-- Running -->
+<div class="bg-white rounded-xl border border-border-subtle p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_25px_rgba(0,0,0,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Running</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary mt-1">982</h3>
+</div>
+<div class="p-2 bg-success/10 rounded-lg text-success">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-success h-1.5 rounded-full" style="width: 78%"></div>
+</div>
+<span class="font-caption text-caption text-text-secondary">78%</span>
+</div>
+</div>
+<!-- Maintenance -->
+<div class="bg-white rounded-xl border border-border-subtle p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_25px_rgba(0,0,0,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Maintenance</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary mt-1">145</h3>
+</div>
+<div class="p-2 bg-warning/10 rounded-lg text-warning">
+<span class="material-symbols-outlined">build</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-warning h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+<span class="font-caption text-caption text-text-secondary">12%</span>
+</div>
+</div>
+<!-- Broken -->
+<div class="bg-white rounded-xl border border-border-subtle p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_25px_rgba(0,0,0,0.1)] transition-shadow">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Broken</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary mt-1">32</h3>
+</div>
+<div class="p-2 bg-error/10 rounded-lg text-error">
+<span class="material-symbols-outlined">warning</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-error h-1.5 rounded-full" style="width: 3%"></div>
+</div>
+<span class="font-caption text-caption text-text-secondary">3%</span>
+</div>
+</div>
+<!-- Inactive -->
+<div class="bg-white rounded-xl border border-border-subtle p-4 shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-[0px_10px_25px_rgba(0,0,0,0.1)] transition-shadow sm:col-span-2 lg:col-span-1">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-label-md text-label-md text-text-secondary">Inactive</p>
+<h3 class="font-headline-lg text-headline-lg text-text-primary mt-1">89</h3>
+</div>
+<div class="p-2 bg-surface-container rounded-lg text-secondary">
+<span class="material-symbols-outlined">power_settings_new</span>
+</div>
+</div>
+<div class="mt-4 flex items-center gap-2">
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 7%"></div>
+</div>
+<span class="font-caption text-caption text-text-secondary">7%</span>
+</div>
+</div>
+</div>
+<!-- Bento Grid Content -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-md mb-stack-lg">
+<!-- Main Chart (Maintenance Cost) - Takes up 2 columns -->
+<div class="bg-white rounded-xl border border-border-subtle shadow-[0px_4px_12px_rgba(0,0,0,0.05)] lg:col-span-2 flex flex-col h-96">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Maintenance Cost vs Target</h3>
+<button class="text-text-secondary hover:text-text-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="p-4 flex-1 flex flex-col justify-end relative">
+<!-- Mock Line Chart -->
+<div class="absolute inset-4 top-10 bottom-8 flex items-end justify-between px-2">
+<!-- SVG for Line Chart Background/Trend -->
+<svg class="absolute inset-0 h-full w-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,80 C20,70 40,90 60,50 C80,10 90,30 100,20 L100,100 L0,100 Z" fill="rgba(37, 99, 235, 0.05)"></path>
+<path d="M0,80 C20,70 40,90 60,50 C80,10 90,30 100,20" fill="none" stroke="#2563EB" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="M0,60 C30,60 70,60 100,60" fill="none" stroke="#E5E7EB" stroke-dasharray="4,4" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+</svg>
+</div>
+<!-- X Axis Labels -->
+<div class="flex justify-between w-full font-caption text-caption text-text-secondary pt-2 border-t border-surface-container relative z-10">
+<span>Jan</span>
+<span>Feb</span>
+<span>Mar</span>
+<span>Apr</span>
+<span>May</span>
+<span>Jun</span>
+</div>
+</div>
+</div>
+<!-- Doughnut Chart (Equipment Status) -->
+<div class="bg-white rounded-xl border border-border-subtle shadow-[0px_4px_12px_rgba(0,0,0,0.05)] flex flex-col h-96">
+<div class="p-4 border-b border-border-subtle flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Status Distribution</h3>
+</div>
+<div class="p-4 flex-1 flex flex-col items-center justify-center relative">
+<!-- Mock Doughnut -->
+<div class="w-48 h-48 rounded-full border-[16px] border-surface-container relative flex items-center justify-center">
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-transparent border-t-success border-r-success border-b-success" style="transform: rotate(45deg);"></div>
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-transparent border-l-warning" style="transform: rotate(25deg);"></div>
+<div class="absolute inset-[-16px] rounded-full border-[16px] border-transparent border-t-error" style="transform: rotate(-65deg); clip-path: polygon(0 0, 100% 0, 50% 50%);"></div>
+<div class="text-center">
+<span class="block font-headline-md text-headline-md text-text-primary">1,248</span>
+<span class="block font-caption text-caption text-text-secondary">Total Assets</span>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap justify-center gap-4 font-caption text-caption text-text-secondary">
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-success"></span> Running (78%)</div>
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-warning"></span> Maint (12%)</div>
+<div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> Broken (3%)</div>
+</div>
+</div>
+</div>
+</div> <!-- End Charts Row 1 -->
+</main>
+</div>
+<script>
+        // Mobile Sidebar Toggle Logic
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        
+        // Simple toggle for demonstration. In a real app, you'd want click-outside-to-close logic.
+        mobileMenuBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+</body></html>

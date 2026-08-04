@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Work Orders - Kanban Board</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#434655",
+                      "primary-fixed-dim": "#b4c5ff",
+                      "surface": "#f7f9fb",
+                      "surface-container-low": "#f2f4f6",
+                      "surface-container": "#eceef0",
+                      "secondary": "#575e70",
+                      "on-secondary-container": "#5c6274",
+                      "tertiary-fixed": "#ffdbcd",
+                      "surface-container-high": "#e6e8ea",
+                      "on-primary-fixed-variant": "#003ea8",
+                      "tertiary-fixed-dim": "#ffb596",
+                      "text-secondary": "#6B7280",
+                      "on-tertiary-container": "#ffede6",
+                      "danger": "#DC2626",
+                      "inverse-on-surface": "#eff1f3",
+                      "secondary-fixed-dim": "#c0c6db",
+                      "on-primary-fixed": "#00174b",
+                      "on-surface": "#191c1e",
+                      "secondary-container": "#d9dff5",
+                      "primary-hover": "#1D4ED8",
+                      "inverse-primary": "#b4c5ff",
+                      "text-primary": "#111827",
+                      "on-tertiary-fixed": "#360f00",
+                      "surface-variant": "#e0e3e5",
+                      "surface-tint": "#0053db",
+                      "surface-container-lowest": "#ffffff",
+                      "warning": "#F59E0B",
+                      "secondary-fixed": "#dce2f7",
+                      "on-tertiary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#7d2d00",
+                      "on-secondary-fixed": "#141b2b",
+                      "surface-bright": "#f7f9fb",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2d3133",
+                      "outline-variant": "#c3c6d7",
+                      "outline": "#737686",
+                      "on-primary-container": "#eeefff",
+                      "error": "#ba1a1a",
+                      "primary-fixed": "#dbe1ff",
+                      "on-secondary-fixed-variant": "#404758",
+                      "sidebar-bg": "#111827",
+                      "primary-container": "#2563eb",
+                      "background": "#f7f9fb",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#943700",
+                      "on-primary": "#ffffff",
+                      "border-subtle": "#E5E7EB",
+                      "success": "#16A34A",
+                      "tertiary-container": "#bc4800",
+                      "primary": "#004ac6",
+                      "info": "#0EA5E9",
+                      "on-background": "#191c1e",
+                      "surface-dim": "#d8dadc",
+                      "surface-container-highest": "#e0e3e5"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-lg": "24px",
+                      "gutter": "16px",
+                      "container-margin": "24px",
+                      "stack-md": "16px",
+                      "base": "4px",
+                      "stack-sm": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "button": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg-mobile": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "caption": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "button": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "26px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .kanban-column {
+            min-width: 300px;
+            max-width: 300px;
+        }
+        
+        .drag-over {
+            background-color: theme('colors.surface-container-low');
+            border: 2px dashed theme('colors.primary');
+            border-radius: theme('borderRadius.lg');
+        }
+
+        .kanban-card {
+            cursor: grab;
+        }
+        
+        .kanban-card:active {
+            cursor: grabbing;
+        }
+        
+        /* Custom Scrollbar for Kanban Board */
+        .kanban-board-scroll::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .kanban-board-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .kanban-board-scroll::-webkit-scrollbar-thumb {
+            background-color: theme('colors.border-subtle');
+            border-radius: theme('borderRadius.full');
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 border-r border-outline-variant shadow-sm bg-sidebar-bg flex flex-col z-20 hidden md:flex">
+<div class="px-6 py-5 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[20px]" data-icon="precision_manufacturing">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white leading-none">Maintix</h1>
+<span class="text-[10px] text-text-secondary uppercase tracking-wider font-semibold">Enterprise CMMS</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto mt-4 px-2 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-label-md text-label-md">Equipment</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-white border-l-4 border-primary bg-white/5 font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="assignment" data-weight="fill" style="font-variation-settings: 'FILL' 1;">assignment</span>
+<span>Work Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-white/10 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<button class="w-full mt-2 bg-primary-container text-on-primary hover:bg-primary-hover flex items-center justify-center gap-2 py-2.5 rounded font-button text-button transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Work Order
+            </button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col h-screen md:ml-60 w-full md:w-[calc(100%-240px)] bg-surface">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-16 px-gutter border-b border-border-subtle shadow-sm bg-surface dark:bg-background shrink-0 z-10 w-full transition-all duration-200">
+<!-- Mobile Menu Toggle & Title -->
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border-border-subtle rounded-md text-sm focus:ring-2 focus:ring-primary focus:border-primary w-64 transition-shadow" placeholder="Search Work Orders..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1 mr-2 hidden sm:flex">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors relative" title="Notifications">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-danger rounded-full border-2 border-surface"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" title="Mail">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" title="Theme">
+<span class="material-symbols-outlined text-[20px]" data-icon="contrast">contrast</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors" title="Language">
+<span class="material-symbols-outlined text-[20px]" data-icon="language">language</span>
+</button>
+</div>
+<button class="bg-surface border border-border-subtle text-text-primary hover:bg-surface-container-low flex items-center justify-center gap-2 py-1.5 px-4 rounded-md font-button text-button transition-colors active:scale-95 duration-150">
+                   Quick Create
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-border-subtle ml-2 cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A small, professional headshot portrait of an industrial maintenance technician in uniform, smiling slightly, set against a neutral, bright, high-key light mode background. The image is crisp, modern, and suitable for a corporate SaaS avatar." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4sW_PZhlbNAnL3jCZRrWhqhUhLa6ZBWWiooC4qmBWIYTZGNIlp3HH2O6koDCfrCVBfCE1OllwRc2z5ZSJd_JIh-_66hKRNGp6z6XM7H9UepPlP7tCuvWoEk8-Hy6jqjAfqt-1GmpsThcHZA69E6w0yqM7OZI2C-dQdqPZt8skK-MlijQDswIKWqRSEJOGuLsn66Jo1F2BbnkCWGId6vw18EK7IUs7YXaUMsPL8ItK9Bj3y0mBnGWrpg"/>
+</div>
+</div>
+</header>
+<!-- Board Toolbar -->
+<div class="px-container-margin py-4 border-b border-border-subtle bg-surface flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-text-primary">Work Orders Board</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Manage and track active maintenance tasks.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest border border-border-subtle rounded-md text-text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                    Filter
+                </button>
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest border border-border-subtle rounded-md text-text-primary hover:bg-surface-container-low transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">sort</span>
+                    Sort
+                </button>
+<div class="h-6 w-px bg-border-subtle mx-1"></div>
+<div class="flex -space-x-2 mr-2">
+<img alt="User 1" class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Small headshot of a diverse maintenance worker, bright light background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfNwgWw-q5ossNUH6QT7hLEZN9s3VrftgCSL9AU5SqpBNn592y5fXKSR4ttah8jv64UeG18TtTxTVeEAqioqqtWbeD0c_czV98g9zI6zSe1wtC6oxllwVajDqD4K4L9XGXOU-N_UsaJVTgHxwSRpoBZVFJBSB-pUfaY-aWek00sPxzDgS3VFX5BLmaPCbnFj4Hg_tqC5ZqXawWiAeBhoyeRyVjvrKCqDsrvXnBNIgGxikorRsT5M6HNg"/>
+<img alt="User 2" class="w-8 h-8 rounded-full border-2 border-surface object-cover" data-alt="Small headshot of a female engineer, clean modern corporate background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtjjfBl300hbyDAKIHBo53QFgrFlNQJ55dIu4o3SduLb1EoGA7H7BzDR_1aPhmynLpmFFSEFs3CtJ_za9c171A7rxfQIKCr7WbZ3UZXcwpM38n_-TkgCgEXdqP106oYM2ewjoNW5hkDMfwibcfrIDJE7Ed0YFuJ-BRJ9EhkR_adppBgK30uhaDJwVhT3b_FDQ5mvYHKynEWY7kAdXlshzDQLeto7rzJGUiG0-eWQmOD00vfkBtL9psYw"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-high flex items-center justify-center text-xs font-semibold text-text-secondary">+3</div>
+</div>
+</div>
+</div>
+<!-- Kanban Board Canvas -->
+<main class="flex-1 overflow-x-auto overflow-y-hidden kanban-board-scroll p-container-margin bg-background">
+<div class="flex gap-6 h-full pb-4">
+<!-- Column: Open -->
+<div class="kanban-column flex flex-col h-full bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex-shrink-0">
+<div class="p-3 border-b border-border-subtle bg-surface/50 rounded-t-xl flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<h3 class="font-label-md text-label-md text-text-primary uppercase tracking-wide">Open</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded-full font-medium">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 kanban-dropzone" data-column="open">
+<!-- Card 1 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-105</span>
+<div class="bg-warning/10 text-warning px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Medium</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Inspect Conveyor Belt B-4</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">precision_manufacturing</span> Line 1 Packaging
+                            </p>
+<div class="mb-3">
+<div class="flex justify-between text-[10px] text-text-secondary mb-1">
+<span>Progress</span>
+<span>0%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Tomorrow
+                                </div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center border border-border-subtle border-dashed text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">person_add</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-108</span>
+<div class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Low</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Quarterly HVAC Filter Change</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">home_work</span> Building A Roof
+                            </p>
+<div class="mb-3">
+<div class="flex justify-between text-[10px] text-text-secondary mb-1">
+<span>Progress</span>
+<span>0%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 0%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Oct 25
+                                </div>
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center border border-border-subtle border-dashed text-text-secondary">
+<span class="material-symbols-outlined text-[14px]">person_add</span>
+</div>
+</div>
+</div>
+</div>
+<div class="p-2 border-t border-border-subtle">
+<button class="w-full py-1.5 text-text-secondary hover:text-primary hover:bg-surface-container-low rounded flex items-center justify-center gap-1 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span> Add Task
+                        </button>
+</div>
+</div>
+<!-- Column: Assigned -->
+<div class="kanban-column flex flex-col h-full bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex-shrink-0">
+<div class="p-3 border-b border-border-subtle bg-surface/50 rounded-t-xl flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-info"></div>
+<h3 class="font-label-md text-label-md text-text-primary uppercase tracking-wide">Assigned</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded-full font-medium">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 kanban-dropzone" data-column="assigned">
+<!-- Card 3 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group border-l-4 border-l-info" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-102</span>
+<div class="bg-danger/10 text-danger px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">High</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Hydraulic Pump Failure</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">precision_manufacturing</span> Press Machine 02
+                            </p>
+<div class="mb-3">
+<div class="flex justify-between text-[10px] text-text-secondary mb-1">
+<span>Progress</span>
+<span>10%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-info h-1.5 rounded-full" style="width: 10%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-danger text-xs font-medium">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    Today
+                                </div>
+<img alt="Assignee" class="w-6 h-6 rounded-full object-cover border border-border-subtle" data-alt="Tiny circular headshot avatar of a male technician, focused look, bright corporate background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6LD3F3anJlMI1-uHd6GqpgPs_sRJqZzIialg_fr47yjCjAokUPZkWuoNRq5knKJHk0Wu2YkCK_cVPtVwXxT5BKumeNXXczWma6F52VWBJbXSTZ9zMKawEPTCfNjcdmGQJUdUOCAlwMu1KL1zrcqug5dhjiQHpbHCYmTjRffI4CfxN-vkn7OgTNewBav1_7wHsr6bUjUHsLsTT1LWARdmSE8dG0aLc3ifkrLoM8i1nH8YSI09vQB0O-g"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: In Progress -->
+<div class="kanban-column flex flex-col h-full bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex-shrink-0">
+<div class="p-3 border-b border-border-subtle bg-surface/50 rounded-t-xl flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<h3 class="font-label-md text-label-md text-text-primary uppercase tracking-wide">In Progress</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded-full font-medium">2</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 kanban-dropzone" data-column="in_progress">
+<!-- Card 4 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group border-l-4 border-l-primary" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-098</span>
+<div class="bg-warning/10 text-warning px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Medium</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Calibrate Sensor Array</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">router</span> Assembly Line B
+                            </p>
+<div class="mb-3">
+<div class="flex justify-between text-[10px] text-text-secondary mb-1">
+<span>Progress</span>
+<span>65%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+                                    2h est.
+                                </div>
+<img alt="Assignee" class="w-6 h-6 rounded-full object-cover border border-border-subtle" data-alt="Small avatar photo of an electrical engineer in safety gear, light mode background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL-BXdK89o3_TMPRF-4GnMSgp4etUboJPeczexcjDS-JzbmtL4bVk0eCBVzT1DzXGHOBde829Kv9YIh0khaq1WPhF-ozH38P7C3RwSySKAQdwdpclccrR_6HBOyN4KqKJ4UUcBOmW_vUnNpHMiD_jjAXVstzj6jFT5pth6rQ9YUj-_mNwVnzu5qe6yK-6FZZ7IjDKr-9QFSVCXrSM1TH61ifeAYQXWA-IxGEkjb0vHafKFBa071hEo-A"/>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group border-l-4 border-l-primary" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-099</span>
+<div class="bg-danger/10 text-danger px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">High</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Fix Leaking Pipe Valve</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">water_drop</span> Boiler Room A
+                            </p>
+<div class="mb-3">
+<div class="flex justify-between text-[10px] text-text-secondary mb-1">
+<span>Progress</span>
+<span>40%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 40%"></div>
+</div>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+                                    4h est.
+                                </div>
+<img alt="Assignee" class="w-6 h-6 rounded-full object-cover border border-border-subtle" data-alt="Small round headshot of a plumber or facility worker, clean bright style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9fi8dBDzf-N3fYaAYxI4ezERgjE7dc-zeWjqA0rrE6YTcQrDiAiRmcGHJWJ9ZJMWTTdIamSDzpEBCpwUhS2quL292OC-H8arKYqUp5tgtHn3tWFYBo95Al-6xXSw9g6Dw0KA5ngCOtyiWXBVcMeGlwexP5ErOiiqrzVrNR4GWhpDHujzTg1HhLtNC9l7aVR-tmuSA6DweGsUFkOiZ7tfugiISLwnRAwED0fOdl425ikAaP0CsBxdMIg"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Waiting Parts -->
+<div class="kanban-column flex flex-col h-full bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex-shrink-0 opacity-80">
+<div class="p-3 border-b border-border-subtle bg-surface/50 rounded-t-xl flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-warning"></div>
+<h3 class="font-label-md text-label-md text-text-primary uppercase tracking-wide">Waiting Parts</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded-full font-medium">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 kanban-dropzone" data-column="waiting">
+<!-- Card 6 -->
+<div class="kanban-card bg-surface-container-low border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group border-l-4 border-l-warning" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary">WO-092</span>
+<div class="bg-secondary/10 text-secondary px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider">Low</div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Replace Forklift Battery</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">forklift</span> Warehouse Forklift 3
+                            </p>
+<div class="mb-3 bg-warning/10 rounded p-2 border border-warning/20">
+<p class="text-[10px] text-warning-dark font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">inventory_2</span> Part #BAT-993 pending delivery
+                                </p>
+</div>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-text-secondary text-xs">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                    ETA: Nov 2
+                                </div>
+<img alt="Assignee" class="w-6 h-6 rounded-full object-cover border border-border-subtle opacity-70" data-alt="Small headshot of maintenance staff, light modern background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5MU6ElMfv06ampRDXSjbKlPZi2YcYbTyATm3skbONgVPkUJlumtb3AtvbCDBgRmrbEI1jy6e5Fj32x3oWQ1WF8m_JmSqOC2LLB8mOp_1FAxBNuZO2snsuCchLv7GVkIpJd94Zqr-6auEczJfM8sCTs3syb_dCx08jC-h3ygBhOx8RTC3_vBr3aU4pWoYkmKhXOPdBG7_-bDC2S7i-1ELrGTkFBiUtNVuffN9OTAExvOx_7FGaqfJzOg"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Column: Completed -->
+<div class="kanban-column flex flex-col h-full bg-surface-container-lowest rounded-xl border border-border-subtle shadow-sm flex-shrink-0">
+<div class="p-3 border-b border-border-subtle bg-surface/50 rounded-t-xl flex justify-between items-center">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+<h3 class="font-label-md text-label-md text-text-primary uppercase tracking-wide">Completed</h3>
+<span class="bg-surface-container-high text-on-surface-variant text-xs px-2 py-0.5 rounded-full font-medium">1</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_horiz</span>
+</button>
+</div>
+<div class="p-3 flex-1 overflow-y-auto space-y-3 kanban-dropzone" data-column="completed">
+<!-- Card 7 -->
+<div class="kanban-card bg-surface-container-lowest border border-border-subtle rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow relative group border-l-4 border-l-success opacity-75" draggable="true">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-semibold text-text-secondary line-through">WO-090</span>
+<div class="bg-success/10 text-success px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]">check</span> Done
+                                </div>
+</div>
+<h4 class="font-label-md text-label-md text-text-primary mb-1 leading-snug">Lubricate Gears</h4>
+<p class="text-xs text-text-secondary mb-3 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">settings</span> CNC Machine 1
+                            </p>
+<div class="flex justify-between items-center mt-3 pt-3 border-t border-border-subtle">
+<div class="flex items-center gap-1 text-success text-xs">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+                                    Closed today
+                                </div>
+<img alt="Assignee" class="w-6 h-6 rounded-full object-cover border border-border-subtle" data-alt="Small generic avatar placeholder image." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYcOfyu7BW_bgLiZsC4U7LLXKjfrxJQWFo2govBgCUj7bLewRAek-Go6-Q3tkQEOseePadfLYcW1hzWldVH0y5FWJ_qLmtTDQdW55WlrE770u2oi62MMfBvLejbd13SR1aPTWaVBl-sTcFpo-lFFGq0Xu9G_bXsb_Aflefm3NplHswJodH49sK3378cvBv-R8rxxHbZvgOi-Wwdbioxr6We6UCU7Wtua-B7wD5q7xsFLPZVbMdGd_KbA"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Basic Drag and Drop Script for Visual Demo -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.kanban-card');
+            const dropzones = document.querySelectorAll('.kanban-dropzone');
+            
+            let draggedCard = null;
+
+            cards.forEach(card => {
+                card.addEventListener('dragstart', () => {
+                    draggedCard = card;
+                    setTimeout(() => {
+                        card.classList.add('opacity-50');
+                    }, 0);
+                });
+
+                card.addEventListener('dragend', () => {
+                    setTimeout(() => {
+                        draggedCard.classList.remove('opacity-50');
+                        draggedCard = null;
+                    }, 0);
+                });
+            });
+
+            dropzones.forEach(zone => {
+                zone.addEventListener('dragover', e => {
+                    e.preventDefault();
+                    zone.parentElement.classList.add('drag-over');
+                });
+
+                zone.addEventListener('dragleave', () => {
+                    zone.parentElement.classList.remove('drag-over');
+                });
+
+                zone.addEventListener('drop', e => {
+                    e.preventDefault();
+                    zone.parentElement.classList.remove('drag-over');
+                    if(draggedCard) {
+                        zone.appendChild(draggedCard);
+                        // In a real app, update the task status via API here
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

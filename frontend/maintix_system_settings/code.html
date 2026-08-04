@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-background" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Maintix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface-variant": "#434655",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-container": "#eceef0",
+                        "secondary": "#575e70",
+                        "on-secondary-container": "#5c6274",
+                        "tertiary-fixed": "#ffdbcd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "text-secondary": "#6B7280",
+                        "on-tertiary-container": "#ffede6",
+                        "danger": "#DC2626",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-fixed-dim": "#c0c6db",
+                        "on-primary-fixed": "#00174b",
+                        "on-surface": "#191c1e",
+                        "secondary-container": "#d9dff5",
+                        "primary-hover": "#1D4ED8",
+                        "inverse-primary": "#b4c5ff",
+                        "text-primary": "#111827",
+                        "on-tertiary-fixed": "#360f00",
+                        "surface-variant": "#e0e3e5",
+                        "surface-tint": "#0053db",
+                        "surface-container-lowest": "#ffffff",
+                        "warning": "#F59E0B",
+                        "secondary-fixed": "#dce2f7",
+                        "on-tertiary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-secondary-fixed": "#141b2b",
+                        "surface-bright": "#f7f9fb",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2d3133",
+                        "outline-variant": "#c3c6d7",
+                        "outline": "#737686",
+                        "on-primary-container": "#eeefff",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#dbe1ff",
+                        "on-secondary-fixed-variant": "#404758",
+                        "sidebar-bg": "#111827",
+                        "primary-container": "#2563eb",
+                        "background": "#f7f9fb",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#943700",
+                        "on-primary": "#ffffff",
+                        "border-subtle": "#E5E7EB",
+                        "success": "#16A34A",
+                        "tertiary-container": "#bc4800",
+                        "primary": "#004ac6",
+                        "info": "#0EA5E9",
+                        "on-background": "#191c1e",
+                        "surface-dim": "#d8dadc",
+                        "surface-container-highest": "#e0e3e5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "24px",
+                        "gutter": "16px",
+                        "container-margin": "24px",
+                        "stack-md": "16px",
+                        "base": "4px",
+                        "stack-sm": "8px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "caption": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "button": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["26px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="h-full font-body-md text-text-primary bg-background antialiased flex">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-60 bg-sidebar-bg border-r border-outline-variant shadow-sm flex flex-col hidden md:flex z-20">
+<div class="px-6 py-6 border-b border-surface/10 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm fill">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-white tracking-tight">Maintix</h1>
+<p class="font-caption text-caption text-text-secondary">Enterprise CMMS</p>
+</div>
+</div>
+<div class="px-4 py-6 flex-grow overflow-y-auto space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="precision_manufacturing">precision_manufacturing</span>
+<span class="font-label-md text-label-md">Equipment</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="build">build</span>
+<span class="font-label-md text-label-md">Maintenance</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md">Work Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Departments</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="badge">badge</span>
+<span class="font-label-md text-label-md">Employees</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-text-secondary hover:text-white hover:bg-white/10 transition-colors active:scale-95 duration-150 rounded" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span>
+<span class="font-label-md text-label-md">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary bg-white/5 transition-colors active:scale-95 duration-150 rounded-r" href="#">
+<span class="material-symbols-outlined text-[20px] fill" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="p-4 mt-auto">
+<button class="w-full bg-primary-container text-white font-button text-button py-2 px-4 rounded hover:bg-primary-hover transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                 New Work Order
+             </button>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col ml-0 md:ml-60 w-full md:w-[calc(100%-240px)] min-h-screen">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 bg-surface dark:bg-background border-b border-border-subtle shadow-sm flex justify-between items-center h-16 px-gutter transition-all duration-200 z-10 sticky">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-64 md:w-96 hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-lg font-body-md text-body-md text-text-primary focus:ring-2 focus:ring-primary focus:bg-white transition-all" placeholder="Search settings..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-surface-container-low text-text-primary font-button text-button px-4 py-2 rounded-lg hover:bg-surface-container-high transition-colors border border-border-subtle">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+                     Quick Create
+                </button>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="notifications">notifications</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors hidden sm:block"><span class="material-symbols-outlined text-[20px]" data-icon="contrast">contrast</span></button>
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors hidden sm:block"><span class="material-symbols-outlined text-[20px]" data-icon="language">language</span></button>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-variant border border-border-subtle overflow-hidden ml-2 cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate user, modern lighting, neutral background, realistic photography, crisp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt0MEGTE3wy99UfCOXqCF2EQlsPxI3eflZ351W74rTRyoLbb0IN-7FHMOhiEfIOc008sMibaAoCXFYQNSdHBAM5OsTFyFQKh9_rWiqfOsglpkxBpIYZ6sdQIl6UEuyfvZzut21caBSN_hKlL7dfx983_O_1L1kWP3M7TD23du4cNNIvawKc-uhQhO0EV7UpRjtkhKCy2diGkDrUflkR07EE44HA2O0o5A4DcHIFb_IL1iJ_6_5JHgKXg"/>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<main class="flex-1 p-gutter md:p-container-margin overflow-y-auto">
+<div class="max-w-6xl mx-auto">
+<header class="mb-stack-lg flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-text-primary hidden md:block">Organization Settings</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-text-primary block md:hidden">Settings</h2>
+<p class="font-body-md text-body-md text-text-secondary mt-1">Manage your company profile, branding, and core integrations.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 font-button text-button text-text-primary bg-white border border-border-subtle rounded-lg hover:bg-surface-container-low transition-colors shadow-sm">Cancel</button>
+<button class="px-4 py-2 font-button text-button text-white bg-primary-container rounded-lg hover:bg-primary-hover transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                            Save Changes
+                        </button>
+</div>
+</header>
+<div class="flex flex-col lg:flex-row gap-stack-lg items-start">
+<!-- Settings Navigation (Bento style sidebar) -->
+<div class="w-full lg:w-64 flex-shrink-0 bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle p-2">
+<nav class="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0">
+<button class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface-container-low text-primary font-label-md text-label-md text-left whitespace-nowrap lg:whitespace-normal">
+<span class="material-symbols-outlined text-[20px] fill">domain</span>
+                                Company Info
+                            </button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container-lowest hover:text-text-primary font-body-md text-body-md text-left transition-colors whitespace-nowrap lg:whitespace-normal">
+<span class="material-symbols-outlined text-[20px]">palette</span>
+                                Theme Settings
+                            </button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container-lowest hover:text-text-primary font-body-md text-body-md text-left transition-colors whitespace-nowrap lg:whitespace-normal">
+<span class="material-symbols-outlined text-[20px]">alternate_email</span>
+                                SMTP Configuration
+                            </button>
+<button class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-surface-container-lowest hover:text-text-primary font-body-md text-body-md text-left transition-colors whitespace-nowrap lg:whitespace-normal">
+<span class="material-symbols-outlined text-[20px]">cloud</span>
+                                Cloud Storage
+                            </button>
+</nav>
+</div>
+<!-- Settings Content Canvas -->
+<div class="flex-1 w-full space-y-stack-lg">
+<!-- Company Info Section -->
+<section class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle overflow-hidden">
+<div class="p-stack-md border-b border-border-subtle bg-[#F1F5F9]">
+<h3 class="font-headline-sm text-headline-sm text-text-primary">Company Profile</h3>
+<p class="font-body-md text-body-md text-text-secondary">Basic information about your organization.</p>
+</div>
+<div class="p-stack-md space-y-stack-lg">
+<!-- Logo Upload -->
+<div class="flex items-start gap-stack-md">
+<div class="w-20 h-20 rounded-lg border-2 border-dashed border-border-subtle bg-surface flex items-center justify-center overflow-hidden group cursor-pointer hover:border-primary transition-colors relative">
+<div class="absolute inset-0 bg-black/50 hidden group-hover:flex items-center justify-center transition-all z-10">
+<span class="material-symbols-outlined text-white text-[24px]">upload</span>
+</div>
+<img alt="Company Logo" class="w-full h-full object-cover" data-alt="A clean, minimalist corporate logo featuring a geometric 'M' design, deep blue on white background, sharp vector style graphic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTJZ_gIdQ07HJrL0E0FViydktJxVblmVfdhwXhs35OcM7vdcq_uzJkk8jTumpFVhQ29-jN7ARKm3qSdy3XGCyLOvf3f_Juw4XhcTazFnybP5o_V8JU0Iou0dyzI6cnotO2WjeuqU6_V5E7NDaNfRF-_WrB3g86H4fAhWpt5K8GOrToYPpdEnMOmkT7K1QB7wKBeHgB3GTswNDz0NNakmo_ztodU2a0SZ7UpoVZRtNes9joAQolPFwDTQ"/>
+</div>
+<div class="flex flex-col justify-center h-20">
+<h4 class="font-label-md text-label-md text-text-primary">Company Logo</h4>
+<p class="font-caption text-caption text-text-secondary mb-2">Recommended size: 256x256px. PNG or JPG.</p>
+<button class="text-primary font-button text-button hover:text-primary-hover self-start transition-colors">Change Logo</button>
+</div>
+</div>
+<!-- Form Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-text-primary block" for="company-name">Company Name</label>
+<input class="w-full rounded-lg border border-border-subtle bg-white px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="company-name" type="text" value="Acme Industrial Corp"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-text-primary block" for="timezone">System Timezone</label>
+<select class="w-full rounded-lg border border-border-subtle bg-white px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all" id="timezone">
+<option>America/New_York (EST)</option>
+<option>America/Chicago (CST)</option>
+<option>America/Los_Angeles (PST)</option>
+<option>Europe/London (GMT)</option>
+</select>
+</div>
+<div class="space-y-base md:col-span-2">
+<label class="font-label-md text-label-md text-text-primary block" for="address">Headquarters Address</label>
+<textarea class="w-full rounded-lg border border-border-subtle bg-white px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none" id="address" rows="3">123 Industrial Parkway, Suite 500
+Manufacturing District
+Chicago, IL 60601</textarea>
+</div>
+</div>
+</div>
+</section>
+<!-- Cloud Storage (Cloudinary) Section -->
+<section class="bg-white rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-border-subtle overflow-hidden">
+<div class="p-stack-md border-b border-border-subtle bg-[#F1F5F9] flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-info">cloud_done</span>
+                                        Cloud Storage Integration
+                                    </h3>
+<p class="font-body-md text-body-md text-text-secondary">Configure external storage for asset media and documents.</p>
+</div>
+<div class="flex items-center gap-2 bg-success/10 text-success px-3 py-1 rounded-full font-label-md text-label-md">
+<div class="w-2 h-2 rounded-full bg-success"></div>
+                                    Connected
+                                </div>
+</div>
+<div class="p-stack-md">
+<div class="bg-surface p-4 rounded-lg border border-border-subtle mb-stack-md flex items-start gap-3">
+<span class="material-symbols-outlined text-info mt-0.5">info</span>
+<div>
+<p class="font-body-md text-body-md text-text-primary">Currently utilizing <strong>Cloudinary</strong> for robust media management.</p>
+<p class="font-caption text-caption text-text-secondary">Used for storing equipment schematics, maintenance photos, and user avatars.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-text-primary block" for="cloud-name">Cloud Name</label>
+<input class="w-full rounded-lg border border-border-subtle bg-white px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-mono" id="cloud-name" type="text" value="maintix-enterprise"/>
+</div>
+<div class="space-y-base">
+<label class="font-label-md text-label-md text-text-primary block" for="api-key">API Key</label>
+<input class="w-full rounded-lg border border-border-subtle bg-white px-3 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-mono" id="api-key" type="text" value="849204859302193"/>
+</div>
+<div class="space-y-base md:col-span-2 relative">
+<label class="font-label-md text-label-md text-text-primary block" for="api-secret">API Secret</label>
+<div class="relative">
+<input class="w-full rounded-lg border border-border-subtle bg-white pl-3 pr-10 py-2 font-body-md text-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-mono" id="api-secret" type="password" value="***************************"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary hover:text-text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<div class="mt-stack-md pt-stack-md border-t border-border-subtle flex justify-end gap-3">
+<button class="px-4 py-2 font-button text-button text-text-primary bg-white border border-border-subtle rounded-lg hover:bg-surface-container-low transition-colors shadow-sm">Test Connection</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
