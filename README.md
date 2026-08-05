@@ -42,8 +42,10 @@ A production-ready, container-first CMMS platform built around Spring Boot 3.5 +
 # 1. Clone & enter
 git clone <repo> Maintix && cd Maintix
 
-# 2. (Optional) customise env — otherwise safe defaults are auto-created
-cp .env.example .env
+# 2. Generate your local .env with random secrets (one-time, per developer)
+bash scripts/setup-dev.sh     # macOS / Linux / WSL
+# or
+pwsh scripts/setup-dev.ps1    # Windows PowerShell
 
 # 3. Bring up the entire stack
 docker compose up -d --build
@@ -359,12 +361,95 @@ Maintix/
 │   ├── vite.config.ts
 │   └── src/
 ├── scripts/
-│   └── init-env.sh                  # copy .env.example → .env
+│   ├── setup-dev.sh                  # bootstrap .env with random secrets (bash)
+│   ├── setup-dev.ps1                 # PowerShell equivalent for Windows
+│   └── init-env.sh                   # copy .env.example → .env (no randomisation)
 ├── docker-compose.yml               # 5 services + pgAdmin profile
-├── .env.example
-├── .gitignore
+├── .env.example                     # committed template — NO secrets
+├── .gitignore                       # excludes .env and other secrets
 └── README.md
 ```
+
+---
+
+## 🔐 Secrets & `.env` management (team workflow)
+
+This repo **never** contains a real `.env`. Each developer generates their own with random secrets on first checkout.
+
+### What is committed vs not committed
+
+| File | In Git? | Notes |
+|------|:-------:|-------|
+| `.env.example`  | ✅ committed | Template with **safe dev defaults**. New devs copy this. |
+| `.env`          | ❌ ignored | Real secrets — generated locally, never pushed. |
+| `.env.*`        | ❌ ignored | All `.env.<anything>` files except `.env.example`. |
+| `docker-compose.override.yml` | ❌ ignored | Personal compose overrides stay local. |
+| `backend/target/`, `frontend/app/dist/`, `node_modules/` | ❌ ignored | Build artefacts. |
+
+The relevant `.gitignore` rules:
+
+```gitignore
+.env
+.env.*
+!.env.example
+```
+
+> The `!` line **re-includes** `.env.example` so it stays in the repo even though all other `.env*` files are ignored.
+
+### Onboarding a new team member
+
+```bash
+git clone <repo> && cd Maintix
+bash scripts/setup-dev.sh     # macOS / Linux / WSL
+# or on Windows:
+pwsh scripts/setup-dev.ps1
+docker compose up -d --build
+```
+
+`setup-dev` does three things:
+1. Copies `.env.example` → `.env`.
+2. Replaces the four sensitive values with **cryptographically random base64** strings:
+   - `JWT_SECRET`
+   - `POSTGRES_PASSWORD`
+   - `MINIO_ROOT_PASSWORD`
+   - `PGADMIN_DEFAULT_PASSWORD`
+3. Leaves everything else (ports, CORS, profile, mail) as the safe dev defaults.
+
+The result: every developer has their own isolated database credentials. Two teammates can't accidentally talk to each other's database if they share a host.
+
+### Changing shared dev defaults
+
+If you want to change a **non-secret** value (port, CORS origin, profile) for everyone:
+1. Edit `.env.example`.
+2. Commit and push.
+3. Teammates pull, then re-run `bash scripts/setup-dev.sh` after deleting their local `.env`.
+
+If you want to rotate a **secret** (someone leaked it, demo day, etc.):
+1. Tell everyone to regenerate: `rm .env && bash scripts/setup-dev.sh && docker compose down -v && docker compose up -d --build`.
+2. The `-v` flag drops the old data volumes so the new DB password takes effect.
+
+### Production / shared environments
+
+Use a real secret store, not a committed file. Pick one of:
+
+- **Docker Swarm / Kubernetes secrets** — `docker swarm` reads `JWT_SECRET` from the secret store, not from `.env`.
+- **HashiCorp Vault** — sidecar or init-container pulls secrets at startup.
+- **Cloud provider SSM** — AWS SSM Parameter Store, GCP Secret Manager, Azure Key Vault.
+- **GitHub Actions secrets** — for CI/CD.
+
+Never paste real production secrets into `.env.example`, README, issues, or Slack.
+
+### What if someone accidentally committed a `.env`?
+
+1. **Rotate every secret immediately** — assume they're compromised.
+2. Remove from history:
+   ```bash
+   git rm --cached .env
+   git commit -m "Remove accidentally committed .env"
+   # Optional: scrub history with `git filter-repo` (rewrites every commit)
+   ```
+3. Force-push is destructive — only do it if the secret is still in older commits.
+4. Push the new commits.
 
 ---
 
