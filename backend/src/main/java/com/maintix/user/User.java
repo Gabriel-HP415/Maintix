@@ -57,5 +57,15 @@ public class User {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    public enum Role { ADMIN, MANAGER, TECHNICIAN, VIEWER }
+    /**
+     * Five-role RBAC model aligned with the business workflow in tongquanduandanglam.txt.
+     * <ul>
+     *   <li>{@link #ADMIN}            — Super Admin: system config, user/role management, backup, audit log.</li>
+     *   <li>{@link #MANAGER}          — Maintenance Manager: equipment CRUD, assign technicians, approve work.</li>
+     *   <li>{@link #TECHNICIAN}       — Field technician: receive WO, update progress, upload photos, log time/parts.</li>
+     *   <li>{@link #WAREHOUSE_STAFF}  — Warehouse: stock in/out, suppliers, purchase orders, inventory check.</li>
+     *   <li>{@link #EMPLOYEE}         — Floor employee: only "Report Failure". No dashboard, no assignment.</li>
+     * </ul>
+     */
+    public enum Role { ADMIN, MANAGER, TECHNICIAN, WAREHOUSE_STAFF, EMPLOYEE }
 }

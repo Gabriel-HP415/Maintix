@@ -13,7 +13,8 @@ const ROLE_OPTS = [
   { value: "ADMIN", label: "Admin" },
   { value: "MANAGER", label: "Manager" },
   { value: "TECHNICIAN", label: "Technician" },
-  { value: "VIEWER", label: "Viewer" },
+  { value: "WAREHOUSE_STAFF", label: "Warehouse Staff" },
+  { value: "EMPLOYEE", label: "Employee" },
 ];
 
 const createSchema = z.object({
@@ -41,7 +42,8 @@ const ROLE_TONE: Record<Role, "error" | "warning" | "info" | "neutral"> = {
   ADMIN: "error",
   MANAGER: "warning",
   TECHNICIAN: "info",
-  VIEWER: "neutral",
+  WAREHOUSE_STAFF: "neutral",
+  EMPLOYEE: "neutral",
 };
 
 export default function UserManagementPage() {

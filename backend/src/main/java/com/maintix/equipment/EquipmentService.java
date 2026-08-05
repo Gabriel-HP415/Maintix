@@ -154,4 +154,23 @@ public class EquipmentService {
         if (!repo.existsById(id)) throw new NotFoundException("Equipment not found");
         repo.deleteById(id);
     }
+
+    /**
+     * Move an asset through its lifecycle (PURCHASED → INSTALLED → RUNNING →
+     * MAINTENANCE → REPAIR → INACTIVE → DISPOSED). Returns the previous
+     * status so callers can show the timeline. Guarded by {@link
+     * Equipment.Status#canTransitionTo} to keep the chain sane.
+     */
+    @CacheEvict(value = "equipment", key = "#id")
+    public EquipmentDto transition(UUID id, Equipment.Status next) {
+        Equipment e = repo.findById(id)
+                .orElseThrow(() -> new NotFoundException("Equipment not found"));
+        Equipment.Status current = e.getStatus();
+        if (current == next) return EquipmentDto.from(e);
+        if (!current.canTransitionTo(next)) {
+            throw new BusinessRuleException("Illegal equipment transition " + current + " -> " + next);
+        }
+        e.setStatus(next);
+        return EquipmentDto.from(repo.save(e));
+    }
 }

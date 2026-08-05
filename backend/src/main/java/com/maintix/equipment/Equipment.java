@@ -89,6 +89,28 @@ public class Equipment {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    public enum Status { RUNNING, MAINTENANCE, BROKEN, INACTIVE }
+    /**
+     * Lifecycle status aligned with the spec in tongquanduandanglam.txt:
+     * <pre>
+     *   Purchase → Installed → Running → Maintenance → Repair → Inactive → Disposed
+     * </pre>
+     * {@link #BROKEN} is kept for legacy data — a failed unit awaiting repair.
+     */
+    public enum Status {
+        PURCHASED, INSTALLED, RUNNING, MAINTENANCE, REPAIR, INACTIVE, DISPOSED, BROKEN;
+
+        public boolean canTransitionTo(Status next) {
+            return switch (this) {
+                case PURCHASED   -> next == INSTALLED    || next == DISPOSED;
+                case INSTALLED   -> next == RUNNING      || next == MAINTENANCE || next == BROKEN || next == DISPOSED;
+                case RUNNING     -> next == MAINTENANCE  || next == BROKEN      || next == INACTIVE || next == REPAIR || next == DISPOSED;
+                case MAINTENANCE -> next == RUNNING      || next == REPAIR      || next == BROKEN || next == DISPOSED;
+                case REPAIR      -> next == RUNNING      || next == BROKEN      || next == DISPOSED;
+                case BROKEN      -> next == REPAIR       || next == DISPOSED    || next == MAINTENANCE;
+                case INACTIVE    -> next == RUNNING      || next == MAINTENANCE || next == DISPOSED;
+                case DISPOSED    -> false;
+            };
+        }
+    }
     public enum Category { MECHANICAL, ELECTRICAL, HYDRAULIC, PNEUMATIC, ELECTRONIC, OTHER }
 }

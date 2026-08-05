@@ -49,19 +49,19 @@ public class InventoryController {
     public InventoryPartDto get(@PathVariable UUID id) { return service.get(id); }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_STAFF')")
     @Operation(summary = "Create part")
     public InventoryPartDto create(@Valid @RequestBody InventoryPartDto dto) { return service.create(dto); }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_STAFF')")
     @Operation(summary = "Update part")
     public InventoryPartDto update(@PathVariable UUID id, @Valid @RequestBody InventoryPartDto dto) {
         return service.update(id, dto);
     }
 
     @PostMapping("/{id}/adjust")
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','TECHNICIAN')")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','WAREHOUSE_STAFF','TECHNICIAN')")
     @Operation(summary = "Adjust stock (+/-) — writes a movement audit row")
     public InventoryPartDto adjust(@PathVariable UUID id,
                                    @RequestBody Map<String, Integer> body,

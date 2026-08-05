@@ -10,6 +10,8 @@ import WorkOrdersKanbanPage from "@/pages/WorkOrdersKanbanPage";
 import PmCalendarPage from "@/pages/PmCalendarPage";
 import InventoryDashboardPage from "@/pages/InventoryDashboardPage";
 import InventoryPage from "@/pages/InventoryPage";
+import SuppliersPage from "@/pages/SuppliersPage";
+import PurchaseOrdersPage from "@/pages/PurchaseOrdersPage";
 import DepartmentsPage from "@/pages/DepartmentsPage";
 import UserManagementPage from "@/pages/UserManagementPage";
 import ReportsAnalyticsPage from "@/pages/ReportsAnalyticsPage";
@@ -45,6 +47,8 @@ export default function App() {
         <Route path="/work-orders" element={<WorkOrdersKanbanPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/inventory-dashboard" element={<InventoryDashboardPage />} />
+        <Route path="/suppliers" element={<SuppliersPage />} />
+        <Route path="/purchase-orders" element={<PurchaseOrdersPage />} />
         <Route path="/departments" element={<DepartmentsPage />} />
         <Route path="/users" element={<UserManagementPage />} />
         <Route path="/reports" element={<ReportsAnalyticsPage />} />

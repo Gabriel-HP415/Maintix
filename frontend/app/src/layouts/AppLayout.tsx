@@ -1,22 +1,47 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import type { Role } from "@/types";
 
-const navItems = [
+type NavItem = { to: string; label: string; icon: string; roles?: Role[]; sub?: NavItem[] };
+
+// Navigation is role-aware: each item declares which roles can see it. If
+// `roles` is omitted the item is visible to everyone authenticated.
+const navItems: NavItem[] = [
   { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
   { to: "/equipment", label: "Equipment", icon: "precision_manufacturing" },
   { to: "/maintenance", label: "Maintenance", icon: "build" },
   { to: "/work-orders", label: "Work Orders", icon: "assignment" },
-  { to: "/inventory", label: "Inventory", icon: "inventory_2" },
-  { to: "/departments", label: "Departments", icon: "groups" },
-  { to: "/users", label: "Employees", icon: "badge" },
-  { to: "/reports", label: "Reports", icon: "analytics" }
+  {
+    to: "/inventory", label: "Inventory", icon: "inventory_2",
+    roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF", "TECHNICIAN"],
+    sub: [
+      { to: "/inventory", label: "Spare Parts", icon: "inventory_2",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF", "TECHNICIAN"] },
+      { to: "/purchase-orders", label: "Purchase Orders", icon: "receipt_long",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"] },
+      { to: "/suppliers", label: "Suppliers", icon: "store",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"] },
+    ],
+  },
+  { to: "/departments", label: "Departments", icon: "groups",
+    roles: ["ADMIN", "MANAGER"] },
+  { to: "/users", label: "Employees", icon: "badge",
+    roles: ["ADMIN", "MANAGER"] },
+  { to: "/reports", label: "Reports", icon: "analytics",
+    roles: ["ADMIN", "MANAGER"] },
 ];
 
 const bottomNav = [
   { to: "#", label: "Notifications", icon: "notifications", badge: "3" },
-  { to: "/settings", label: "Settings", icon: "settings" }
-];
+  { to: "/settings", label: "Settings", icon: "settings", roles: ["ADMIN"] }
+] as Array<{ to: string; label: string; icon: string; badge?: string; roles?: Role[] }>;
+
+function canSee(item: { roles?: Role[] }, role: Role | undefined): boolean {
+  if (!item.roles || item.roles.length === 0) return true;
+  if (!role) return false;
+  return item.roles.includes(role);
+}
 
 export default function AppLayout() {
   const [open, setOpen] = useState(true);
@@ -27,6 +52,10 @@ export default function AppLayout() {
     await logout();
     navigate("/login", { replace: true });
   };
+
+  const role = user?.role as Role | undefined;
+  const filteredNav = navItems.filter((n) => canSee(n, role));
+  const filteredBottom = bottomNav.filter((n) => canSee(n, role));
 
   return (
     <div className="bg-background text-on-surface font-body-md h-screen flex overflow-hidden">
@@ -60,10 +89,11 @@ export default function AppLayout() {
 
         <nav className="flex-1 overflow-y-auto py-2">
           <ul className="space-y-1">
-            {navItems.map((n) => (
+            {filteredNav.map((n) => (
               <li key={n.to}>
                 <NavLink
                   to={n.to}
+                  end={!n.sub}
                   className={({ isActive }) =>
                     `flex items-center gap-3 px-4 py-3 transition-colors active:scale-95 duration-150 border-l-4 ${
                       isActive
@@ -75,6 +105,27 @@ export default function AppLayout() {
                   <span className="material-symbols-outlined">{n.icon}</span>
                   {n.label}
                 </NavLink>
+                {n.sub && n.sub.some((s) => canSee(s, role)) && (
+                  <ul className="ml-8 mt-1 space-y-1">
+                    {n.sub.filter((s) => canSee(s, role)).map((s) => (
+                      <li key={s.to}>
+                        <NavLink
+                          to={s.to}
+                          className={({ isActive }) =>
+                            `flex items-center gap-2 px-3 py-2 text-caption font-caption rounded transition-colors ${
+                              isActive
+                                ? "text-white bg-white/10"
+                                : "text-text-secondary hover:text-white hover:bg-white/5"
+                            }`
+                          }
+                        >
+                          <span className="material-symbols-outlined" style={{ fontSize: 16 }}>{s.icon}</span>
+                          {s.label}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -82,7 +133,7 @@ export default function AppLayout() {
 
         <div className="mt-auto pt-2 border-t border-surface-container/10 pb-4">
           <ul className="space-y-1">
-            {bottomNav.map((n) => (
+            {filteredBottom.map((n) => (
               <li key={n.label}>
                 <NavLink
                   to={n.to}
@@ -164,6 +215,10 @@ export default function AppLayout() {
               Quick Create
             </button>
             <div className="h-8 w-px bg-border-subtle hidden sm:block mx-2"></div>
+            <span className="hidden md:flex flex-col items-end leading-tight">
+              <span className="text-body-md text-text-primary">{user?.fullName}</span>
+              <span className="font-caption text-caption text-text-secondary">{user?.role}</span>
+            </span>
             <button className="flex items-center gap-2 focus:outline-none rounded-full ring-2 ring-transparent focus:ring-primary-container/30">
               {user?.avatarUrl ? (
                 <img className="w-8 h-8 rounded-full object-cover border border-border-subtle" src={user.avatarUrl} alt={user.fullName} />
@@ -172,7 +227,6 @@ export default function AppLayout() {
                   {user?.fullName?.[0] || "?"}
                 </div>
               )}
-              <span className="hidden md:block text-body-md text-text-primary">{user?.fullName}</span>
             </button>
           </div>
         </header>

@@ -65,8 +65,8 @@ public class WorkOrderController {
     public WorkOrderDto get(@PathVariable UUID id) { return service.get(id); }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','TECHNICIAN')")
-    @Operation(summary = "Create work order")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER','TECHNICIAN','EMPLOYEE')")
+    @Operation(summary = "Create work order — including 'Report Failure' from any employee")
     public WorkOrderDto create(@Valid @RequestBody WorkOrderDto dto,
                                @AuthenticationPrincipal AuthenticatedUser me) {
         return service.create(dto, me != null ? me.id() : null);

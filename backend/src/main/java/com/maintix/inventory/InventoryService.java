@@ -135,7 +135,7 @@ public class InventoryService {
         repo.deleteById(id);
     }
 
-    private void recordMovement(InventoryPart part, int delta, String reason, String note,
+    public void recordMovement(InventoryPart part, int delta, String reason, String note,
                                 UUID workOrderId, UUID actorId) {
         InventoryMovement m = InventoryMovement.builder()
                 .part(part).delta(delta).quantityAfter(part.getQuantityOnHand())

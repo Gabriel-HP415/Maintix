@@ -40,6 +40,7 @@ public class DataSeeder implements ApplicationRunner {
         String maintenance = "33333333-3333-3333-3333-333333333333";
         String electrical  = "44444444-4444-4444-4444-444444444444";
         String mechanical  = "55555555-5555-5555-5555-555555555555";
+        String logistics   = "77777777-7777-7777-7777-777777777777";
 
         Timestamp now = Timestamp.from(Instant.now());
 
@@ -71,6 +72,8 @@ public class DataSeeder implements ApplicationRunner {
         String adminPwd = encoder.encode("Admin@123");
         String mgrPwd   = encoder.encode("Manager@123");
         String techPwd  = encoder.encode("Tech@123");
+        String whsePwd  = encoder.encode("Warehouse@123");
+        String empPwd   = encoder.encode("Employee@123");
 
         jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
                   + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
@@ -88,6 +91,14 @@ public class DataSeeder implements ApplicationRunner {
                   + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
                 "dddddddd-dddd-dddd-dddd-dddddddddddd", "tech2@maintix.io", techPwd, "Lisa Park", "TECHNICIAN",
                 mechanical, "Mechanical Technician", now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee", "warehouse@maintix.io", whsePwd, "David Tran", "WAREHOUSE_STAFF",
+                logistics, "Warehouse Supervisor", now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                "ffffffff-ffff-ffff-ffff-ffffffffffff", "employee@maintix.io", empPwd, "Anna Le", "EMPLOYEE",
+                factory, "Production Operator", now, now);
 
         Integer u = jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class);
         Integer d = jdbc.queryForObject("SELECT COUNT(*) FROM departments", Integer.class);
