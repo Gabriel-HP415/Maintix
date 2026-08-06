@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import QRCode from "react-qr-code";
 import { Link, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import type {
@@ -88,6 +89,7 @@ export default function EquipmentInventoryPage() {
 
   const [showForm, setShowForm] = useState<{ mode: "create" | "edit"; row?: EquipmentDto } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<EquipmentDto | null>(null);
+  const [showQr, setShowQr] = useState<EquipmentDto | null>(null);
 
   const delMut = useApiMutation<unknown, string>(async (id) => (await api.delete(`/equipment/${id}`)).data, {
     invalidate: [["equipment"]],
@@ -120,6 +122,18 @@ export default function EquipmentInventoryPage() {
       key: "actions", header: "", className: "w-32 text-right",
       render: (r) => (
         <div className="flex items-center justify-end gap-1">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setShowQr(r);
+            }}
+            className="text-text-secondary hover:text-primary p-1 rounded"
+            aria-label="QR Code"
+          >
+            <span className="material-symbols-outlined text-[18px]">
+              qr_code_2
+            </span>
+          </button>
           <button onClick={(e) => { e.stopPropagation(); setShowForm({ mode: "edit", row: r }); }} className="text-text-secondary hover:text-primary p-1 rounded hover:bg-surface-container-low" aria-label="Edit">
             <span className="material-symbols-outlined text-[18px]">edit</span>
           </button>
@@ -293,6 +307,30 @@ export default function EquipmentInventoryPage() {
           delMut.mutate(id, { onSuccess: () => setConfirmDelete(null) });
         }}
       />
+      {showQr && (
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
+          onClick={() => setShowQr(null)}
+        >
+          <div
+            className="bg-white rounded-xl p-6 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="text-xl font-semibold mb-4">
+              QR Code
+            </h2>
+
+            <QRCode
+              value={`${window.location.origin}/equipment/${showQr.id}`}
+              size={220}
+            />
+
+            <p className="mt-4 text-center text-sm text-gray-600">
+              {showQr.assetTag}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
