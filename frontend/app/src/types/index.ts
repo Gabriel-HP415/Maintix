@@ -1,4 +1,9 @@
-export type Role = "ADMIN" | "MANAGER" | "TECHNICIAN" | "VIEWER";
+export type Role =
+  | "ADMIN"
+  | "MANAGER"
+  | "TECHNICIAN"
+  | "WAREHOUSE_STAFF"
+  | "EMPLOYEE";
 
 export interface UserDto {
   id: string;
@@ -47,7 +52,15 @@ export interface EquipmentDto {
   model?: string;
   serialNumber?: string;
   category?: string;
-  status: "RUNNING" | "MAINTENANCE" | "BROKEN" | "INACTIVE";
+  status:
+    | "PURCHASED"
+    | "INSTALLED"
+    | "RUNNING"
+    | "MAINTENANCE"
+    | "REPAIR"
+    | "INACTIVE"
+    | "DISPOSED"
+    | "BROKEN";
   departmentId?: string;
   departmentName?: string;
   location?: string;
@@ -203,4 +216,96 @@ export interface AppSettingDto {
   auditLogRetentionDays?: number;
   workOrderNumberPrefix?: string;
   updatedAt: string;
+}
+
+// ─── Inventory / Suppliers / Purchase Orders ───────────────────────────────
+export interface SupplierDto {
+  id: string;
+  code: string;
+  name: string;
+  contactName?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  taxId?: string;
+  notes?: string;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type PurchaseOrderStatus =
+  | "DRAFT"
+  | "SUBMITTED"
+  | "APPROVED"
+  | "ORDERED"
+  | "RECEIVED"
+  | "CANCELLED";
+
+export interface PurchaseOrderLineDto {
+  id?: string;
+  partId: string;
+  partSku?: string;
+  partName?: string;
+  quantity: number;
+  unitCost: number;
+  lineTotal: number;
+  receivedQty?: number;
+}
+
+export interface PurchaseOrderDto {
+  id?: string;
+  poNumber: string;
+  supplierId: string;
+  supplierName?: string;
+  status: PurchaseOrderStatus;
+  orderDate: string;
+  expectedDate?: string;
+  receivedDate?: string;
+  totalCost: number;
+  notes?: string;
+  createdById?: string;
+  createdByName?: string;
+  approvedById?: string;
+  approvedByName?: string;
+  lines: PurchaseOrderLineDto[];
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+// ─── Work Order checklist / comments / attachments / parts ─────────────────
+export interface WorkOrderChecklistItemDto {
+  id: string;
+  workOrderId: string;
+  position: number;
+  label: string;
+  done: boolean;
+  doneAt?: string;
+  doneById?: string;
+  doneByName?: string;
+  createdAt?: string;
+}
+
+export interface WorkOrderAttachmentDto {
+  id: string;
+  workOrderId: string;
+  fileName: string;
+  contentType: string;
+  sizeBytes: number;
+  storageKey: string;
+  publicUrl?: string;
+  kind: string;
+  uploadedById?: string;
+  uploadedByName?: string;
+  createdAt: string;
+}
+
+export interface WorkOrderPartDto {
+  workOrderId: string;
+  partId: string;
+  partSku?: string;
+  partName?: string;
+  quantity: number;
+  unitCostSnapshot?: number;
+  createdAt?: string;
 }

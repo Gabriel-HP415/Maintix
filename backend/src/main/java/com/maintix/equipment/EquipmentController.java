@@ -80,4 +80,12 @@ public class EquipmentController {
     @GetMapping("/stats/category")
     @Operation(summary = "Counts grouped by category")
     public Map<String, Long> categoryCounts() { return service.categoryCounts(); }
+
+    @PostMapping("/{id}/transition")
+    @PreAuthorize("hasAnyRole('ADMIN','MANAGER')")
+    @Operation(summary = "Move equipment through its lifecycle (PURCHASED→INSTALLED→RUNNING→…)")
+    public EquipmentDto transition(@PathVariable UUID id, @RequestBody Map<String, String> body) {
+        Equipment.Status next = Equipment.Status.valueOf(body.get("status"));
+        return service.transition(id, next);
+    }
 }
