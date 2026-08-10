@@ -1,5 +1,6 @@
 package com.maintix.workorder;
 
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -28,6 +29,10 @@ public class WorkOrderComment {
 
     @Column(nullable = false, columnDefinition = "TEXT")
     private String body;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

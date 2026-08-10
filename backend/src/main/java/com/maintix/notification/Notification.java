@@ -1,5 +1,6 @@
 package com.maintix.notification;
 
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -9,7 +10,8 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "notifications", indexes = {
-    @Index(name = "idx_notif_user", columnList = "user_id")
+    @Index(name = "idx_notif_user", columnList = "user_id"),
+    @Index(name = "idx_notif_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Notification {
@@ -34,6 +36,10 @@ public class Notification {
 
     @Column(nullable = false)
     private boolean read;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

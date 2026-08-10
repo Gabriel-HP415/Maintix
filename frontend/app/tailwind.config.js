@@ -63,12 +63,20 @@ export default {
         "danger": "#DC2626"
       },
       borderRadius: {
-        "DEFAULT": "0.25rem",
-        "lg": "0.5rem",
-        "xl": "0.75rem",
-        "full": "9999px"
+        "DEFAULT": "0.125rem",
+        "lg": "0.25rem",
+        "xl": "0.5rem",
+        "full": "0.75rem"
       },
       spacing: {
+        "xs": "4px",
+        "sm": "8px",
+        "md": "16px",
+        "lg": "24px",
+        "xl": "48px",
+        "xxl": "80px",
+        "container-max": "1280px",
+        "unit": "4px",
         "stack-md": "16px",
         "gutter": "16px",
         "base": "4px",
@@ -77,6 +85,9 @@ export default {
         "stack-sm": "8px"
       },
       fontFamily: {
+        "display-xl": ["Inter","sans-serif"],
+        "display-lg": ["Inter","sans-serif"],
+        "code-sm": ["Inter","sans-serif"],
         "headline-lg": ["Inter","sans-serif"],
         "caption": ["Inter","sans-serif"],
         "label-md": ["Inter","sans-serif"],
@@ -85,18 +96,23 @@ export default {
         "body-md": ["Inter","sans-serif"],
         "headline-sm": ["Inter","sans-serif"],
         "headline-lg-mobile": ["Inter","sans-serif"],
+        "body-sm": ["Inter","sans-serif"],
         "body-lg": ["Inter","sans-serif"]
       },
       fontSize: {
-        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "display-xl": ["60px", { lineHeight: "72px", letterSpacing: "-0.02em", fontWeight: "800" }],
+        "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+        "code-sm": ["12px", { lineHeight: "16px", fontWeight: "500" }],
+        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
         "caption": ["12px", { lineHeight: "16px", fontWeight: "400" }],
-        "label-md": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+        "label-md": ["13px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
         "button": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
-        "headline-md": ["24px", { lineHeight: "32px", letterSpacing: "-0.01em", fontWeight: "700" }],
-        "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+        "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
         "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
         "headline-lg-mobile": ["26px", { lineHeight: "32px", fontWeight: "700" }],
-        "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+        "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+        "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
       }
     }
   },

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Employee Portal - Maintix</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b4c5ff",
+                        "background": "#f7f9fb",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-primary-container": "#eeefff",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "primary": "#004ac6",
+                        "secondary-container": "#dae2fd",
+                        "surface-container-high": "#e6e8ea",
+                        "on-surface": "#191c1e",
+                        "error-container": "#ffdad6",
+                        "secondary": "#565e74",
+                        "on-tertiary-container": "#e9f0ff",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f4f6",
+                        "outline-variant": "#c3c6d7",
+                        "on-tertiary-fixed": "#0b1c30",
+                        "secondary-fixed": "#dae2fd",
+                        "inverse-on-surface": "#eff1f3",
+                        "surface-container": "#eceef0",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#0053db",
+                        "tertiary-container": "#5e6e85",
+                        "tertiary-fixed-dim": "#b7c8e1",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "inverse-surface": "#2d3133",
+                        "surface-dim": "#d8dadc",
+                        "outline": "#737686",
+                        "on-background": "#191c1e",
+                        "tertiary": "#46566c",
+                        "on-tertiary-fixed-variant": "#38485d",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed": "#00174b",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface": "#f7f9fb",
+                        "tertiary-fixed": "#d3e4fe",
+                        "on-secondary-container": "#5c647a",
+                        "on-surface-variant": "#434655",
+                        "primary-container": "#2563eb",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "xxl": "80px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "unit": "4px",
+                        "container-max": "1280px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Inter", "sans-serif"],
+                        "code-sm": ["Inter", "monospace"],
+                        "display-lg": ["Inter", "sans-serif"],
+                        "headline-md": ["Inter", "sans-serif"],
+                        "headline-lg": ["Inter", "sans-serif"],
+                        "label-md": ["Inter", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "body-sm": ["Inter", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["60px", { "lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "code-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-background min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low text-primary font-label-md text-label-md fixed left-0 top-0 h-full w-[240px] border-r border-outline-variant flex flex-col p-md z-20">
+<div class="mb-xl">
+<h1 class="font-headline-md text-headline-md font-black text-primary">Maintix</h1>
+<p class="text-on-surface-variant mt-xs">Enterprise Admin</p>
+</div>
+<div class="flex-grow flex flex-col gap-sm">
+<!-- Active: Dashboard -->
+<a class="bg-secondary-container text-on-secondary-container font-bold rounded-lg flex items-center p-sm gap-md" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+                Equipment
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+                Work Orders
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+                Maintenance
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                Inventory
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+                Reports
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                Users
+            </a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors duration-150 flex items-center p-sm gap-md rounded-lg mt-auto" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</div>
+</nav>
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-primary font-body-sm text-body-sm fixed top-0 w-[calc(100%-240px)] ml-[240px] border-b border-outline-variant flex justify-between items-center px-md h-16 z-10">
+<div class="flex-1 flex items-center">
+<!-- Search hidden/on_left logic implemented minimally as an input -->
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="w-full bg-surface-container text-on-surface placeholder-on-surface-variant rounded-full py-2 pl-xl pr-md border-none focus:ring-1 focus:ring-primary outline-none transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:bg-surface-container transition-all p-sm rounded-full cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container transition-all p-sm rounded-full cursor-pointer flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant cursor-pointer ml-sm">
+<img alt="Technician Profile" class="w-full h-full object-cover" data-alt="A close up, well-lit professional headshot of a smiling maintenance technician wearing a clean blue uniform, set against a neutral, bright industrial background. High quality, clear, modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpmyZ1O1Sam1OBJ-_fXFgOiw3vBEo-Qr6k37vUh7SQBz0J4VxXpbRdHhhgzq6a-PeiF5ozmVPKskvv__qaCBrVkAne9xIufZCnNcAa1CbHnZKRoetKpGg-2-uaCKXHmHq7DSjcNJK6Bajou3cSzefeCm7otF-J3GtomhJuuMNj_Vrh-s6IcwDhbJ2B-pkMoqTBxvwr5D-cWybtUiFqU5SggMvu4lzkErYr-eUHj0GcBjfpeYrCKY_Uyw"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[240px] pt-16 flex-1 w-full min-h-screen flex flex-col">
+<div class="p-xl flex-grow max-w-container-max mx-auto w-full">
+<!-- Welcome & Primary CTA -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-xl gap-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-background">Welcome back</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs">Here's a summary of your recent portal activity.</p>
+</div>
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md py-3 px-6 rounded-lg shadow-sm transition-all duration-200 flex items-center gap-sm">
+<span class="material-symbols-outlined">add_circle</span>
+                    Report Equipment Problem
+                </button>
+</div>
+<!-- Dashboard Content -->
+<div class="grid grid-cols-1 gap-lg">
+<!-- Recent Requests Panel -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant bg-surface-bright">
+<h3 class="font-headline-md text-headline-md text-on-background">Recent Requests</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-label-md text-on-surface-variant border-b border-outline-variant">
+<th class="px-lg py-sm font-semibold">Equipment</th>
+<th class="px-lg py-sm font-semibold">Problem</th>
+<th class="px-lg py-sm font-semibold">Status</th>
+<th class="px-lg py-sm font-semibold">Priority</th>
+<th class="px-lg py-sm font-semibold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md font-medium">Air Compressor Unit A</td>
+<td class="px-lg py-md text-on-surface-variant">Leaking air near valve</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-code-sm text-code-sm">
+                                            In Progress
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant text-on-surface-variant font-code-sm text-code-sm">
+                                            Medium
+                                        </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-md text-label-md">View</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md font-medium">HVAC System (East Wing)</td>
+<td class="px-lg py-md text-on-surface-variant">Making unusual grinding noise</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-error-container text-on-error-container font-code-sm text-code-sm">
+                                            Open
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-error text-on-error font-code-sm text-code-sm">
+                                            High
+                                        </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-md text-label-md">View</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="px-lg py-md font-medium">Forklift #4</td>
+<td class="px-lg py-md text-on-surface-variant">Scheduled preventative maintenance</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-container-highest text-on-surface font-code-sm text-code-sm">
+                                            Completed
+                                        </span>
+</td>
+<td class="px-lg py-md">
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-variant text-on-surface-variant font-code-sm text-code-sm">
+                                            Low
+                                        </span>
+</td>
+<td class="px-lg py-md text-right">
+<button class="text-primary hover:underline font-label-md text-label-md">View</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container text-primary font-body-sm text-body-sm border-t border-outline-variant py-xxl px-lg w-full mt-auto">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-lg">
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface mb-sm">Maintix</h3>
+<p class="text-on-surface-variant">© 2024 Maintix Enterprise CMMS. All rights reserved.</p>
+</div>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant opacity-90 hover:opacity-100 hover:underline transition-opacity" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant opacity-90 hover:opacity-100 hover:underline transition-opacity" href="#">Terms of Service</a>
+<a class="text-on-surface-variant opacity-90 hover:opacity-100 hover:underline transition-opacity" href="#">Contact Support</a>
+<a class="text-on-surface-variant opacity-90 hover:opacity-100 hover:underline transition-opacity" href="#">Status</a>
+</div>
+</div>
+</footer>
+</main>
+</body></html>

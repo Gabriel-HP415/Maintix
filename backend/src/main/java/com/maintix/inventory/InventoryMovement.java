@@ -1,5 +1,6 @@
 package com.maintix.inventory;
 
+import com.maintix.organization.Organization;
 import com.maintix.user.User;
 import com.maintix.workorder.WorkOrder;
 import jakarta.persistence.*;
@@ -10,7 +11,9 @@ import java.time.Instant;
 import java.util.UUID;
 
 @Entity
-@Table(name = "inventory_movements")
+@Table(name = "inventory_movements", indexes = {
+    @Index(name = "idx_movement_org", columnList = "organization_id")
+})
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class InventoryMovement {
     @Id
@@ -28,7 +31,7 @@ public class InventoryMovement {
     private int quantityAfter;
 
     @Column(nullable = false, length = 30)
-    private String reason; // MANUAL_ADJUST, WORK_ORDER_CONSUME, WORK_ORDER_RETURN, INITIAL_STOCK, RECOUNT
+    private String reason;
 
     @Column(length = 300)
     private String note;
@@ -40,6 +43,10 @@ public class InventoryMovement {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "actor_user_id")
     private User actor;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

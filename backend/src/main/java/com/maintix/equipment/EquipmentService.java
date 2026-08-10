@@ -3,6 +3,9 @@ package com.maintix.equipment;
 import com.maintix.common.NotFoundException;
 import com.maintix.department.DepartmentRepository;
 import com.maintix.common.BusinessRuleException;
+import com.maintix.organization.Organization;
+import com.maintix.organization.OrganizationRepository;
+import com.maintix.tenant.TenantContext;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
@@ -23,16 +26,21 @@ public class EquipmentService {
 
     private final EquipmentRepository repo;
     private final DepartmentRepository deptRepo;
+    private final OrganizationRepository orgRepo;
 
-    public EquipmentService(EquipmentRepository repo, DepartmentRepository deptRepo) {
+    public EquipmentService(EquipmentRepository repo, DepartmentRepository deptRepo, OrganizationRepository orgRepo) {
         this.repo = repo;
         this.deptRepo = deptRepo;
+        this.orgRepo = orgRepo;
     }
 
     public EquipmentDto create(EquipmentDto dto) {
         if (repo.existsByAssetTagIgnoreCase(dto.assetTag())) {
             throw new BusinessRuleException("Asset tag '" + dto.assetTag() + "' is already in use");
         }
+        UUID orgId = TenantContext.requireOrg();
+        Organization org = orgRepo.findById(orgId)
+                .orElseThrow(() -> new NotFoundException("Organization not found"));
         Equipment e = Equipment.builder()
                 .assetTag(dto.assetTag())
                 .name(dto.name())
@@ -43,6 +51,7 @@ public class EquipmentService {
                 .status(dto.status() == null ? Equipment.Status.RUNNING : Equipment.Status.valueOf(dto.status()))
                 .department(dto.departmentId() != null ? deptRepo.findById(dto.departmentId())
                         .orElseThrow(() -> new NotFoundException("Department not found")) : null)
+                .organization(org)
                 .location(dto.location())
                 .installedAt(dto.installedAt())
                 .warrantyExpiresAt(dto.warrantyExpiresAt())
@@ -60,6 +69,11 @@ public class EquipmentService {
     @CacheEvict(value = "equipment", key = "#id")
     public EquipmentDto update(UUID id, EquipmentDto dto) {
         Equipment e = repo.findById(id).orElseThrow(() -> new NotFoundException("Equipment not found"));
+        // Tenant isolation
+        UUID currentOrg = TenantContext.requireOrg();
+        if (e.getOrganization() == null || !currentOrg.equals(e.getOrganization().getId())) {
+            throw new NotFoundException("Equipment not found");
+        }
         if (dto.assetTag() != null && !dto.assetTag().equalsIgnoreCase(e.getAssetTag())) {
             if (repo.existsByAssetTagIgnoreCase(dto.assetTag())) {
                 throw new BusinessRuleException("Asset tag '" + dto.assetTag() + "' is already in use");
@@ -91,8 +105,16 @@ public class EquipmentService {
     @Transactional(readOnly = true)
     @Cacheable(value = "equipment", key = "#id")
     public EquipmentDto get(UUID id) {
-        return repo.findById(id).map(EquipmentDto::from)
-                .orElseThrow(() -> new NotFoundException("Equipment not found"));
+        Equipment e = repo.findById(id).orElseThrow(() -> new NotFoundException("Equipment not found"));
+        UUID currentOrg = TenantContext.getCurrentOrganizationId();
+        if (currentOrg != null && e.getOrganization() != null
+                && !currentOrg.equals(e.getOrganization().getId())) {
+            throw new NotFoundException("Equipment not found");
+        }
+        // Force initialization of lazy proxies BEFORE returning from @Transactional,
+        // so that DTO mapping happens while the Hibernate session is still open.
+        if (e.getDepartment() != null) e.getDepartment().getName();
+        return EquipmentDto.from(e);
     }
 
     @Transactional(readOnly = true)
@@ -104,7 +126,9 @@ public class EquipmentService {
                                    String criticality,
                                    Integer healthMin,
                                    Integer healthMax) {
+        UUID orgId = TenantContext.getCurrentOrganizationId();
         Specification<Equipment> spec = and(
+                orgId != null ? eq("organization.id", orgId) : alwaysTrue(),
                 ilikeAny(q, "assetTag", "name", "manufacturer", "model", "serialNumber", "location", "notes"),
                 eqEnum("status", status),
                 eqEnum("category", category),
@@ -119,6 +143,19 @@ public class EquipmentService {
 
     @Transactional(readOnly = true)
     public Map<String, Object> summary() {
+        UUID orgId = TenantContext.getCurrentOrganizationId();
+        if (orgId != null) {
+            Specification<Equipment> inOrg = eq("organization.id", orgId);
+            Map<String, Long> byStatus = new LinkedHashMap<>();
+            for (Object[] o : repo.countByStatusInOrg(orgId)) {
+                byStatus.put(((Equipment.Status) o[0]).name(), (Long) o[1]);
+            }
+            Map<String, Long> byCategory = new LinkedHashMap<>();
+            for (Object[] o : repo.countByCategoryInOrg(orgId)) {
+                if (o[0] != null) byCategory.put(((Equipment.Category) o[0]).name(), (Long) o[1]);
+            }
+            return Map.of("total", repo.count(inOrg), "byStatus", byStatus, "byCategory", byCategory);
+        }
         Map<String, Long> byStatus = new LinkedHashMap<>();
         for (Object[] o : repo.countByStatus()) {
             byStatus.put(((Equipment.Status) o[0]).name(), (Long) o[1]);
@@ -127,37 +164,48 @@ public class EquipmentService {
         for (Object[] o : repo.countByCategory()) {
             if (o[0] != null) byCategory.put(((Equipment.Category) o[0]).name(), (Long) o[1]);
         }
-        return Map.of(
-                "total", repo.count(),
-                "byStatus", byStatus,
-                "byCategory", byCategory
-        );
+        return Map.of("total", repo.count(), "byStatus", byStatus, "byCategory", byCategory);
     }
 
     @Transactional(readOnly = true)
     public Map<String, Long> statusCounts() {
+        UUID orgId = TenantContext.getCurrentOrganizationId();
         Map<String, Long> out = new LinkedHashMap<>();
-        for (Object[] o : repo.countByStatus()) out.put(((Equipment.Status) o[0]).name(), (Long) o[1]);
+        if (orgId != null) {
+            for (Object[] o : repo.countByStatusInOrg(orgId)) out.put(((Equipment.Status) o[0]).name(), (Long) o[1]);
+        } else {
+            for (Object[] o : repo.countByStatus()) out.put(((Equipment.Status) o[0]).name(), (Long) o[1]);
+        }
         return out;
     }
 
     @Transactional(readOnly = true)
     public Map<String, Long> categoryCounts() {
+        UUID orgId = TenantContext.getCurrentOrganizationId();
         Map<String, Long> out = new LinkedHashMap<>();
-        for (Object[] o : repo.countByCategory()) {
-            if (o[0] != null) out.put(((Equipment.Category) o[0]).name(), (Long) o[1]);
+        if (orgId != null) {
+            for (Object[] o : repo.countByCategoryInOrg(orgId)) {
+                if (o[0] != null) out.put(((Equipment.Category) o[0]).name(), (Long) o[1]);
+            }
+        } else {
+            for (Object[] o : repo.countByCategory()) {
+                if (o[0] != null) out.put(((Equipment.Category) o[0]).name(), (Long) o[1]);
+            }
         }
         return out;
     }
 
     public void delete(UUID id) {
-        if (!repo.existsById(id)) throw new NotFoundException("Equipment not found");
+        Equipment e = repo.findById(id).orElseThrow(() -> new NotFoundException("Equipment not found"));
+        UUID currentOrg = TenantContext.requireOrg();
+        if (e.getOrganization() == null || !currentOrg.equals(e.getOrganization().getId())) {
+            throw new NotFoundException("Equipment not found");
+        }
         repo.deleteById(id);
     }
 
     /**
-     * Move an asset through its lifecycle (PURCHASED → INSTALLED → RUNNING →
-     * MAINTENANCE → REPAIR → INACTIVE → DISPOSED). Returns the previous
+     * Move an asset through its lifecycle. Returns the previous
      * status so callers can show the timeline. Guarded by {@link
      * Equipment.Status#canTransitionTo} to keep the chain sane.
      */
@@ -165,6 +213,10 @@ public class EquipmentService {
     public EquipmentDto transition(UUID id, Equipment.Status next) {
         Equipment e = repo.findById(id)
                 .orElseThrow(() -> new NotFoundException("Equipment not found"));
+        UUID currentOrg = TenantContext.requireOrg();
+        if (e.getOrganization() == null || !currentOrg.equals(e.getOrganization().getId())) {
+            throw new NotFoundException("Equipment not found");
+        }
         Equipment.Status current = e.getStatus();
         if (current == next) return EquipmentDto.from(e);
         if (!current.canTransitionTo(next)) {

@@ -1,5 +1,6 @@
 package com.maintix.equipment;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.maintix.department.Department;
 import jakarta.persistence.*;
 import lombok.*;
@@ -16,7 +17,8 @@ import java.util.UUID;
 @Table(name = "equipment", indexes = {
     @Index(name = "idx_equip_status", columnList = "status"),
     @Index(name = "idx_equip_dept", columnList = "department_id"),
-    @Index(name = "idx_equip_serial", columnList = "serial_number", unique = true)
+    @Index(name = "idx_equip_serial", columnList = "serial_number", unique = true),
+    @Index(name = "idx_equip_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Equipment {
@@ -50,6 +52,17 @@ public class Equipment {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id")
     private Department department;
+
+    /**
+     * The organization this equipment belongs to (tenant isolation).
+     * Hidden from JSON to avoid serializing lazy proxies in single-item endpoints.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    @JsonIgnore
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    private com.maintix.organization.Organization organization;
 
     @Column(length = 150)
     private String location;

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Report Problem</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration (Brand Anchors) -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#f7f9fb",
+                    "inverse-primary": "#b4c5ff",
+                    "background": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "on-primary-fixed-variant": "#003ea8",
+                    "on-primary-container": "#eeefff",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "primary": "#004ac6",
+                    "secondary-container": "#dae2fd",
+                    "surface-container-high": "#e6e8ea",
+                    "on-surface": "#191c1e",
+                    "error-container": "#ffdad6",
+                    "secondary": "#565e74",
+                    "on-tertiary-container": "#e9f0ff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f2f4f6",
+                    "outline-variant": "#c3c6d7",
+                    "on-tertiary-fixed": "#0b1c30",
+                    "secondary-fixed": "#dae2fd",
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container": "#eceef0",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#bec6e0",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-tint": "#0053db",
+                    "tertiary-container": "#5e6e85",
+                    "tertiary-fixed-dim": "#b7c8e1",
+                    "primary-fixed-dim": "#b4c5ff",
+                    "inverse-surface": "#2d3133",
+                    "surface-dim": "#d8dadc",
+                    "outline": "#737686",
+                    "on-background": "#191c1e",
+                    "tertiary": "#46566c",
+                    "on-tertiary-fixed-variant": "#38485d",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-fixed": "#00174b",
+                    "on-secondary-fixed": "#131b2e",
+                    "on-secondary-fixed-variant": "#3f465c",
+                    "surface": "#f7f9fb",
+                    "tertiary-fixed": "#d3e4fe",
+                    "on-secondary-container": "#5c647a",
+                    "on-surface-variant": "#434655",
+                    "primary-container": "#2563eb",
+                    "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "md": "16px",
+                    "xxl": "80px",
+                    "xs": "4px",
+                    "xl": "48px",
+                    "unit": "4px",
+                    "container-max": "1280px",
+                    "sm": "8px",
+                    "lg": "24px"
+            },
+            "fontFamily": {
+                    "display-xl": [
+                            "Inter"
+                    ],
+                    "code-sm": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "body-sm": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "display-xl": [
+                            "60px",
+                            {
+                                    "lineHeight": "72px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "code-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "label-md": [
+                            "13px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        /* Base styles */
+        body {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright text-on-surface antialiased">
+<!-- Mobile Container (Simulating a mobile device view) -->
+<div class="max-w-md mx-auto min-h-screen bg-surface-bright flex flex-col relative shadow-xl overflow-hidden">
+<!-- Task-Focused Header (Navigation Shell Suppressed per guidelines) -->
+<header class="flex items-center px-md h-16 border-b border-outline-variant bg-surface-container-lowest shrink-0">
+<button class="mr-md text-on-surface-variant hover:text-on-surface transition-colors p-xs rounded-full">
+<span class="material-symbols-outlined block">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold tracking-tight text-on-surface">Equipment Details</h1>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 overflow-y-auto p-md flex flex-col gap-lg pb-xl">
+<!-- Equipment Identification Card (Level 1 Elevation: Flat, border) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-md">
+<div class="flex gap-md items-start">
+<!-- Equipment Thumbnail -->
+<div class="w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-surface-container flex items-center justify-center border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A close up, high resolution photograph of a modern, industrial hydraulic pump painted in standard machinery blue. The pump is clean and well maintained, sitting in a bright, well lit factory environment with a clean concrete floor and neutral background walls. The lighting is bright and even, highlighting the metallic textures and precision engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2WtA2sZnB8Juqg_EAq-nem0u2s1t6eXQHpETk4HjpNCS4hDGo6sH3qgrxqfMc2hBH_UKpuumjcy1F_cVEg5u5zNCtlF2cKk27kjDeJyNaPBMY9eF4OP8mI3JIEYKA8q5ALRrcY5i33fnUe3nCA_0Nlt9Dx-199yu6KhOAdhU3wWsMxlWDp0_VRS_wZ1Lr03X8DvuMmN3hSW0WG_U5hKhdS8NzptcSENmQ2vJbZOzdk_G1SMfoS3ul7A"/>
+</div>
+<!-- Title and Code -->
+<div class="flex-1 pt-xs">
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight mb-xs">Hydraulic Pump</h2>
+<span class="font-code-sm text-code-sm text-on-secondary-container bg-secondary-container px-2 py-1 rounded-sm inline-block">Code: P-102</span>
+</div>
+</div>
+<!-- Metadata Grid -->
+<div class="grid grid-cols-2 gap-md pt-sm border-t border-outline-variant mt-sm">
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Location</span>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-tertiary">location_on</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Zone B</span>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Status</span>
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Operational</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Reporting Form Section (Presented as a contiguous flow below details) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-md">
+<div class="flex items-center gap-sm border-b border-outline-variant pb-sm mb-sm">
+<span class="material-symbols-outlined text-error">report</span>
+<h3 class="font-headline-md text-headline-md text-on-surface">Report a Problem</h3>
+</div>
+<!-- Priority Dropdown -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="priority">Priority Level</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg px-md py-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-shadow" id="priority">
+<option value="low">Low - Routine</option>
+<option selected="" value="medium">Medium - Attention Needed</option>
+<option value="high">High - Urgent Repair</option>
+<option value="critical">Critical - Halts Production</option>
+</select>
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Problem Description -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant" for="description">Problem Description</label>
+<textarea class="w-full bg-surface-bright border border-outline-variant text-on-surface font-body-md text-body-md rounded-lg px-md py-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none resize-none transition-shadow placeholder:text-outline" id="description" placeholder="Briefly describe the issue, strange noises, leaks, or visual damage observed..." rows="4"></textarea>
+</div>
+<!-- Photo Upload Area -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-label-md text-on-surface-variant">Attach Photo</label>
+<button class="w-full border-2 border-dashed border-outline-variant bg-surface-container-low rounded-lg py-lg flex flex-col items-center justify-center gap-sm text-secondary hover:bg-surface-container transition-colors group" type="button">
+<span class="material-symbols-outlined text-[32px] group-hover:text-primary transition-colors">add_a_photo</span>
+<span class="font-label-md text-label-md">Tap to capture or upload</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Sticky Bottom CTA (Task Completion) -->
+<div class="p-md bg-surface-container-lowest border-t border-outline-variant sticky bottom-0 z-10 shadow-[0_-4px_12px_rgba(15,23,42,0.05)]">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-sm hover:bg-on-primary-fixed-variant transition-colors active:scale-[0.98] transform duration-150 shadow-sm">
+<span class="material-symbols-outlined text-[20px]">send</span> 
+                Submit Report
+            </button>
+</div>
+</div>
+</body></html>

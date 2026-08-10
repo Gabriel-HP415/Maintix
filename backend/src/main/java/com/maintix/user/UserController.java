@@ -69,7 +69,7 @@ public class UserController {
                 null, req.email(), req.fullName(), req.phone(), null,
                 req.role(), req.departmentId(), null, req.jobTitle(),
                 req.active() == null ? Boolean.TRUE : req.active(),
-                null, null
+                null, null, null, null
         );
         return service.create(dto, req.password());
     }
@@ -83,7 +83,8 @@ public class UserController {
                 existing.id(), existing.email(), req.fullName(), req.phone(),
                 req.avatarUrl(), req.role(), req.departmentId(),
                 existing.departmentName(), req.jobTitle(), req.active(),
-                existing.createdAt(), existing.updatedAt()
+                existing.createdAt(), existing.updatedAt(),
+                existing.organizationId(), existing.organizationName()
         );
         return service.update(id, dto);
     }

@@ -1,5 +1,6 @@
 package com.maintix.inventory;
 
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -12,7 +13,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "inventory_parts", indexes = {
     @Index(name = "idx_part_sku", columnList = "sku", unique = true),
-    @Index(name = "idx_part_category", columnList = "category")
+    @Index(name = "idx_part_category", columnList = "category"),
+    @Index(name = "idx_part_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class InventoryPart {
@@ -55,6 +57,10 @@ public class InventoryPart {
 
     @Column(name = "image_url", length = 500)
     private String imageUrl;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

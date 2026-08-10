@@ -30,22 +30,31 @@ public class JwtService {
         this.key = Keys.hmacShaKeyFor(keyBytes);
     }
 
-    public String generateAccessToken(UUID userId, String email, String role) {
+    public String generateAccessToken(UUID userId, String email, String role, UUID organizationId) {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(userId.toString())
-                .claims(Map.of("email", email, "role", role, "typ", "access"))
+                .claims(Map.of(
+                        "email", email,
+                        "role", role,
+                        "org", organizationId != null ? organizationId.toString() : "",
+                        "typ", "access"
+                ))
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusSeconds(props.getJwt().getAccessTtlMin() * 60)))
                 .signWith(key)
                 .compact();
     }
 
-    public String generateRefreshToken(UUID userId) {
+    public String generateRefreshToken(UUID userId, UUID organizationId) {
         Instant now = Instant.now();
         return Jwts.builder()
                 .subject(userId.toString())
-                .claims(Map.of("typ", "refresh", "jti", UUID.randomUUID().toString()))
+                .claims(Map.of(
+                        "typ", "refresh",
+                        "org", organizationId != null ? organizationId.toString() : "",
+                        "jti", UUID.randomUUID().toString()
+                ))
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(now.plusSeconds(props.getJwt().getRefreshTtlDays() * 86400L)))
                 .signWith(key)

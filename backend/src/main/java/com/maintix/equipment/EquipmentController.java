@@ -47,6 +47,7 @@ public class EquipmentController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get equipment by id")
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public EquipmentDto get(@PathVariable UUID id) { return service.get(id); }
 
     @PostMapping

@@ -58,9 +58,18 @@ public class AuthController {
             if (!"refresh".equals(c.get("typ", String.class))) {
                 throw new BadCredentialsException("Not a refresh token");
             }
-            UUID userId = UUID.fromString(c.getSubject());
+            java.util.UUID userId = java.util.UUID.fromString(c.getSubject());
             User u = users.findById(userId).orElseThrow(() -> new BadCredentialsException("Unknown user"));
-            return issueTokens(u, res);
+            // Extract org from refresh token claims
+            String orgClaim = c.get("org", String.class);
+            java.util.UUID orgId = (orgClaim != null && !orgClaim.isBlank()) ? java.util.UUID.fromString(orgClaim) : null;
+            String access = jwt.generateAccessToken(u.getId(), u.getEmail(), u.getRole().name(), orgId);
+            String newRefresh = jwt.generateRefreshToken(u.getId(), orgId);
+            ResponseCookie cookie = ResponseCookie.from("refresh_token", newRefresh)
+                    .path("/api/auth").httpOnly(true).secure(false).sameSite("Lax")
+                    .maxAge(jwt.refreshTtlSeconds()).build();
+            res.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+            return Map.of("accessToken", access, "expiresIn", jwt.accessTtlSeconds(), "user", UserDto.from(u));
         } catch (Exception e) {
             throw new BadCredentialsException("Invalid refresh token");
         }
@@ -76,8 +85,9 @@ public class AuthController {
     }
 
     private Map<String, Object> issueTokens(User u, HttpServletResponse res) {
-        String access = jwt.generateAccessToken(u.getId(), u.getEmail(), u.getRole().name());
-        String refresh = jwt.generateRefreshToken(u.getId());
+        java.util.UUID orgId = u.getOrganization() != null ? u.getOrganization().getId() : null;
+        String access = jwt.generateAccessToken(u.getId(), u.getEmail(), u.getRole().name(), orgId);
+        String refresh = jwt.generateRefreshToken(u.getId(), orgId);
 
         ResponseCookie cookie = ResponseCookie.from("refresh_token", refresh)
                 .path("/api/auth").httpOnly(true).secure(false).sameSite("Lax")

@@ -94,8 +94,17 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> generic(Exception e) {
+        org.slf4j.LoggerFactory.getLogger(getClass()).error("Unhandled exception", e);
         return build(HttpStatus.INTERNAL_SERVER_ERROR,
                 e.getMessage() == null ? "Internal error" : e.getMessage(), null);
+    }
+
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotWritableException.class)
+    public ResponseEntity<Map<String, Object>> notWritable(org.springframework.http.converter.HttpMessageNotWritableException e) {
+        org.slf4j.LoggerFactory.getLogger(getClass()).error("Cannot serialize response", e);
+        return build(HttpStatus.INTERNAL_SERVER_ERROR,
+                "Cannot serialize response: " + (e.getCause() == null ? e.getMessage() : e.getCause().getMessage()),
+                null);
     }
 
     private ResponseEntity<Map<String, Object>> build(HttpStatus s, String msg, Map<String, List<String>> fieldErrors) {

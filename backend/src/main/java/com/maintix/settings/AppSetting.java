@@ -1,10 +1,12 @@
 package com.maintix.settings;
 
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.Instant;
+import java.util.UUID;
 
 @Entity
 @Table(name = "app_settings")
@@ -14,6 +16,15 @@ public class AppSetting {
     @Column(name = "id")
     @Builder.Default
     private Boolean singleton = Boolean.TRUE;
+
+    /**
+     * The organization this settings row belongs to. Each organization has
+     * its own settings row (we still keep the singleton-row constraint for
+     * the default org's row but allow other orgs to insert).
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id")
+    private Organization organization;
 
     @Column(name = "org_name", nullable = false, length = 150)
     @Builder.Default

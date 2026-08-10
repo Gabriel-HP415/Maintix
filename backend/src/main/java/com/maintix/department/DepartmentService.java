@@ -5,6 +5,8 @@ import com.maintix.common.NotFoundException;
 import com.maintix.common.PageableFactory;
 import com.maintix.common.Specs;
 import com.maintix.equipment.EquipmentRepository;
+import com.maintix.organization.OrganizationRepository;
+import com.maintix.tenant.TenantContext;
 import com.maintix.user.UserRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,16 +24,28 @@ public class DepartmentService {
     private final DepartmentRepository repo;
     private final UserRepository userRepo;
     private final EquipmentRepository equipmentRepo;
+    private final OrganizationRepository orgRepo;
 
-    public DepartmentService(DepartmentRepository repo, UserRepository userRepo, EquipmentRepository equipmentRepo) {
-        this.repo = repo; this.userRepo = userRepo; this.equipmentRepo = equipmentRepo;
+    public DepartmentService(DepartmentRepository repo, UserRepository userRepo,
+                             EquipmentRepository equipmentRepo, OrganizationRepository orgRepo) {
+        this.repo = repo; this.userRepo = userRepo; this.equipmentRepo = equipmentRepo; this.orgRepo = orgRepo;
     }
 
     public DepartmentDto create(DepartmentDto dto) {
+        UUID orgId = TenantContext.requireOrg();
+        var org = orgRepo.findById(orgId)
+                .orElseThrow(() -> new NotFoundException("Organization not found"));
         if (dto.name() == null || dto.name().isBlank()) throw new BusinessRuleException("Department name is required");
         UUID parentId = dto.parentId();
-        if (parentId != null && repo.existsByNameIgnoreCaseAndParent_Id(dto.name().trim(), parentId)) {
-            throw new BusinessRuleException("A department with this name already exists under the same parent");
+        if (parentId != null) {
+            Department parent = repo.findById(parentId)
+                    .orElseThrow(() -> new NotFoundException("Parent department not found"));
+            ensureSameOrg(parent, orgId);
+            if (repo.existsByNameIgnoreCaseAndOrganization_IdAndParent_Id(dto.name().trim(), orgId, parentId)) {
+                throw new BusinessRuleException("A department with this name already exists under the same parent");
+            }
+        } else if (repo.existsByNameIgnoreCaseAndOrganization_IdAndParent_IsNull(dto.name().trim(), orgId)) {
+            throw new BusinessRuleException("A department with this name already exists at the root");
         }
         Department parent = parentId != null ? repo.findById(parentId)
                 .orElseThrow(() -> new NotFoundException("Parent department not found")) : null;
@@ -40,6 +54,7 @@ public class DepartmentService {
                 .description(dto.description())
                 .location(dto.location())
                 .parent(parent)
+                .organization(org)
                 .managerId(dto.managerId())
                 .employeeCount(dto.employeeCount() == null ? 0 : dto.employeeCount())
                 .equipmentCount(dto.equipmentCount() == null ? 0 : dto.equipmentCount())
@@ -49,7 +64,9 @@ public class DepartmentService {
     }
 
     public DepartmentDto update(UUID id, DepartmentDto dto) {
+        UUID orgId = TenantContext.requireOrg();
         Department d = repo.findById(id).orElseThrow(() -> new NotFoundException("Department not found"));
+        ensureSameOrg(d, orgId);
         if (dto.parentId() != null && dto.parentId().equals(id)) {
             throw new BusinessRuleException("Department cannot be its own parent");
         }
@@ -73,26 +90,32 @@ public class DepartmentService {
 
     @Transactional(readOnly = true)
     public DepartmentDto get(UUID id) {
-        return repo.findById(id).map(DepartmentDto::from)
-                .orElseThrow(() -> new NotFoundException("Department not found"));
+        UUID orgId = TenantContext.requireOrg();
+        Department d = repo.findById(id).orElseThrow(() -> new NotFoundException("Department not found"));
+        ensureSameOrg(d, orgId);
+        return DepartmentDto.from(d);
     }
 
     @Transactional(readOnly = true)
     public List<DepartmentDto> list() {
-        return repo.findAll().stream().map(DepartmentDto::from).toList();
+        UUID orgId = TenantContext.requireOrg();
+        return repo.findByOrganization_Id(orgId).stream().map(DepartmentDto::from).toList();
     }
 
     @Transactional(readOnly = true)
     public Page<DepartmentDto> pageList(Pageable pageable, String q) {
+        UUID orgId = TenantContext.requireOrg();
         Specification<Department> spec = Specs.and(
-                Specs.ilikeAny(q, "name", "description", "location", "icon")
+                Specs.ilikeAny(q, "name", "description", "location", "icon"),
+                Specs.eq("organization.id", orgId)
         );
         return repo.findAll(spec, pageable).map(DepartmentDto::from);
     }
 
     @Transactional(readOnly = true)
     public List<DepartmentDto.TreeNode> tree() {
-        List<Department> all = repo.findAll();
+        UUID orgId = TenantContext.requireOrg();
+        List<Department> all = repo.findByOrganization_Id(orgId);
         Map<UUID, List<Department>> childrenByParent = all.stream()
                 .filter(d -> d.getParent() != null)
                 .collect(Collectors.groupingBy(d -> d.getParent().getId()));
@@ -103,16 +126,20 @@ public class DepartmentService {
     }
 
     public void delete(UUID id) {
-        if (!repo.existsById(id)) throw new NotFoundException("Department not found");
+        UUID orgId = TenantContext.requireOrg();
+        Department d = repo.findById(id).orElseThrow(() -> new NotFoundException("Department not found"));
+        ensureSameOrg(d, orgId);
         long kids = repo.countByParent_Id(id);
         if (kids > 0) throw new BusinessRuleException("Department has child departments");
         long members = userRepo.findByDepartment_Id(id).size();
         if (members > 0) throw new BusinessRuleException("Department has assigned employees");
-        repo.deleteById(id);
+        repo.delete(d);
     }
 
     public void recomputeCounts(UUID deptId) {
+        UUID orgId = TenantContext.requireOrg();
         Department d = repo.findById(deptId).orElseThrow(() -> new NotFoundException("Department not found"));
+        ensureSameOrg(d, orgId);
         d.setEmployeeCount(userRepo.findByDepartment_Id(deptId).size());
         d.setEquipmentCount((int) equipmentRepo.countByDepartment_Id(deptId));
         repo.save(d);
@@ -130,5 +157,11 @@ public class DepartmentService {
         if (c == null || c.getParent() == null) return false;
         if (c.getParent().getId().equals(ancestor)) return true;
         return isDescendant(c.getParent().getId(), ancestor);
+    }
+
+    private void ensureSameOrg(Department d, UUID orgId) {
+        if (d.getOrganization() == null || !d.getOrganization().getId().equals(orgId)) {
+            throw new NotFoundException("Department not found");
+        }
     }
 }

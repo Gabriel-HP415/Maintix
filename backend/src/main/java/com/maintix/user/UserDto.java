@@ -1,6 +1,7 @@
 package com.maintix.user;
 
 import com.maintix.department.Department;
+import com.maintix.organization.Organization;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -20,29 +21,30 @@ public record UserDto(
         @Size(max = 80) String jobTitle,
         boolean active,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        /** Organization this user belongs to — used in JWT for tenant isolation. */
+        UUID organizationId,
+        String organizationName
 ) {
     public static UserDto from(User u) {
         Department d = safeDepartment(u);
+        Organization org = safeOrganization(u);
         return new UserDto(
                 u.getId(), u.getEmail(), u.getFullName(), u.getPhone(), u.getAvatarUrl(),
                 u.getRole().name(),
                 d == null ? null : d.getId(),
                 d == null ? null : d.getName(),
-                u.getJobTitle(), u.isActive(), u.getCreatedAt(), u.getUpdatedAt()
+                u.getJobTitle(), u.isActive(), u.getCreatedAt(), u.getUpdatedAt(),
+                org == null ? null : org.getId(),
+                org == null ? null : org.getName()
         );
     }
 
-    /**
-     * Safely resolve the department, tolerating calls outside a Hibernate
-     * session (e.g. from JWT filters). If the lazy proxy can't be initialised
-     * we return null instead of throwing a LazyInitializationException.
-     */
     private static Department safeDepartment(User u) {
-        try {
-            return u.getDepartment();
-        } catch (Exception ex) {
-            return null;
-        }
+        try { return u.getDepartment(); } catch (Exception ex) { return null; }
+    }
+
+    private static Organization safeOrganization(User u) {
+        try { return u.getOrganization(); } catch (Exception ex) { return null; }
     }
 }

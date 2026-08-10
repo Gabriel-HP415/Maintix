@@ -11,17 +11,20 @@ public interface InventoryPartRepository extends JpaRepository<InventoryPart, UU
                                                 JpaSpecificationExecutor<InventoryPart> {
 
     List<InventoryPart> findByQuantityOnHandLessThanEqual(Integer threshold);
-    boolean existsBySkuIgnoreCase(String sku);
-    boolean existsBySkuIgnoreCaseAndIdNot(String sku, UUID id);
+    List<InventoryPart> findByOrganization_Id(UUID organizationId);
+    boolean existsBySkuIgnoreCaseAndOrganization_Id(String sku, UUID organizationId);
+    boolean existsBySkuIgnoreCaseAndOrganization_IdAndIdNot(String sku, UUID organizationId, UUID id);
 
     List<InventoryPart> findByCategoryIgnoreCase(String category);
 
-    @Query("select coalesce(sum(coalesce(p.unitCost, 0) * p.quantityOnHand), 0) from InventoryPart p")
-    java.math.BigDecimal totalValue();
+    long countByOrganization_Id(UUID organizationId);
 
-    @Query("select coalesce(sum(p.quantityOnHand), 0) from InventoryPart p")
-    long totalUnits();
+    @Query("select coalesce(sum(coalesce(p.unitCost, 0) * p.quantityOnHand), 0) from InventoryPart p where p.organization.id = :orgId")
+    java.math.BigDecimal totalValueInOrg(UUID orgId);
 
-    @Query("select count(p) from InventoryPart p where p.quantityOnHand <= p.reorderPoint")
-    long lowStockCount();
+    @Query("select coalesce(sum(p.quantityOnHand), 0) from InventoryPart p where p.organization.id = :orgId")
+    long totalUnitsInOrg(UUID orgId);
+
+    @Query("select count(p) from InventoryPart p where p.organization.id = :orgId and p.quantityOnHand <= p.reorderPoint")
+    long lowStockCountInOrg(UUID orgId);
 }

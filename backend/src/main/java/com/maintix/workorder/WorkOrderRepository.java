@@ -15,11 +15,14 @@ public interface WorkOrderRepository extends JpaRepository<WorkOrder, UUID>,
     List<WorkOrder> findByStatus(WorkOrder.Status status);
     long countByStatus(WorkOrder.Status status);
 
-    @Query("select w.status, count(w) from WorkOrder w group by w.status")
-    List<Object[]> countByStatus();
+    List<WorkOrder> findByStatusAndOrganization_Id(WorkOrder.Status status, UUID organizationId);
+    long countByOrganization_Id(UUID organizationId);
 
-    @Query("select w.priority, count(w) from WorkOrder w group by w.priority")
-    List<Object[]> countByPriority();
+    @Query("select w.status, count(w) from WorkOrder w where w.organization.id = :orgId group by w.status")
+    List<Object[]> countByStatusInOrg(UUID orgId);
+
+    @Query("select w.priority, count(w) from WorkOrder w where w.organization.id = :orgId group by w.priority")
+    List<Object[]> countByPriorityInOrg(UUID orgId);
 
     /** Work orders whose equipment id is in the list (used by equipment detail). */
     List<WorkOrder> findByEquipment_IdInOrderByCreatedAtDesc(List<UUID> equipmentIds, Pageable pageable);

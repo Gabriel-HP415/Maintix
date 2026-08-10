@@ -1,5 +1,6 @@
 package com.maintix.inventory;
 
+import com.maintix.organization.Organization;
 import com.maintix.user.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -18,7 +19,8 @@ import java.util.UUID;
     @Index(name = "idx_po_number",     columnList = "po_number", unique = true),
     @Index(name = "idx_po_supplier",   columnList = "supplier_id"),
     @Index(name = "idx_po_status",     columnList = "status"),
-    @Index(name = "idx_po_order_date", columnList = "order_date")
+    @Index(name = "idx_po_order_date", columnList = "order_date"),
+    @Index(name = "idx_po_org",        columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class PurchaseOrder {
@@ -32,6 +34,10 @@ public class PurchaseOrder {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "supplier_id", nullable = false)
     private Supplier supplier;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

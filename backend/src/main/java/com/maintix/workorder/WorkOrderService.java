@@ -4,8 +4,10 @@ import com.maintix.common.BusinessRuleException;
 import com.maintix.common.NotFoundException;
 import com.maintix.common.PageableFactory;
 import com.maintix.equipment.EquipmentRepository;
+import com.maintix.organization.OrganizationRepository;
 import com.maintix.realtime.RealtimeNotifier;
 import com.maintix.settings.AppSettingRepository;
+import com.maintix.tenant.TenantContext;
 import com.maintix.user.UserRepository;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
@@ -29,17 +31,31 @@ public class WorkOrderService {
     private final WorkOrderRepository repo;
     private final EquipmentRepository equipRepo;
     private final UserRepository userRepo;
+    private final OrganizationRepository orgRepo;
     private final RealtimeNotifier notifier;
     private final AppSettingRepository settings;
 
     public WorkOrderService(WorkOrderRepository repo, EquipmentRepository equipRepo,
-                            UserRepository userRepo, RealtimeNotifier notifier,
-                            AppSettingRepository settings) {
+                            UserRepository userRepo, OrganizationRepository orgRepo,
+                            RealtimeNotifier notifier, AppSettingRepository settings) {
         this.repo = repo; this.equipRepo = equipRepo; this.userRepo = userRepo;
-        this.notifier = notifier; this.settings = settings;
+        this.orgRepo = orgRepo; this.notifier = notifier; this.settings = settings;
     }
 
     public WorkOrderDto create(WorkOrderDto dto, UUID reporterId) {
+        UUID orgId = TenantContext.requireOrg();
+        var org = orgRepo.findById(orgId)
+                .orElseThrow(() -> new NotFoundException("Organization not found"));
+
+        // Validate equipment belongs to same org
+        if (dto.equipmentId() != null) {
+            var eq = equipRepo.findById(dto.equipmentId())
+                    .orElseThrow(() -> new NotFoundException("Equipment not found"));
+            if (!eq.getOrganization().getId().equals(orgId)) {
+                throw new NotFoundException("Equipment not found");
+            }
+        }
+
         WorkOrder w = WorkOrder.builder()
                 .woNumber(dto.woNumber() != null && !dto.woNumber().isBlank() ? dto.woNumber() : generateWoNumber())
                 .title(dto.title())
@@ -47,6 +63,7 @@ public class WorkOrderService {
                 .status(dto.status() == null ? WorkOrder.Status.BACKLOG : WorkOrder.Status.valueOf(dto.status()))
                 .priority(dto.priority() == null ? WorkOrder.Priority.MEDIUM : WorkOrder.Priority.valueOf(dto.priority()))
                 .type(dto.type() == null ? WorkOrder.Type.CORRECTIVE : WorkOrder.Type.valueOf(dto.type()))
+                .organization(org)
                 .equipment(dto.equipmentId() != null ? equipRepo.findById(dto.equipmentId())
                         .orElseThrow(() -> new NotFoundException("Equipment not found")) : null)
                 .assignee(dto.assigneeId() != null ? userRepo.findById(dto.assigneeId())
@@ -63,7 +80,10 @@ public class WorkOrderService {
 
     @CacheEvict(value = "workorder", key = "#id")
     public WorkOrderDto update(UUID id, WorkOrderDto dto) {
+        UUID orgId = TenantContext.requireOrg();
         WorkOrder w = repo.findById(id).orElseThrow(() -> new NotFoundException("Work order not found"));
+        ensureSameOrg(w, orgId);
+
         if (dto.title() != null) w.setTitle(dto.title());
         if (dto.description() != null) w.setDescription(dto.description());
         if (dto.status() != null) {
@@ -83,8 +103,12 @@ public class WorkOrderService {
         }
         if (dto.priority() != null) w.setPriority(WorkOrder.Priority.valueOf(dto.priority()));
         if (dto.type() != null) w.setType(WorkOrder.Type.valueOf(dto.type()));
-        if (dto.equipmentId() != null) w.setEquipment(
-                equipRepo.findById(dto.equipmentId()).orElseThrow(() -> new NotFoundException("Equipment not found")));
+        if (dto.equipmentId() != null) {
+            var eq = equipRepo.findById(dto.equipmentId())
+                    .orElseThrow(() -> new NotFoundException("Equipment not found"));
+            if (!eq.getOrganization().getId().equals(orgId)) throw new NotFoundException("Equipment not found");
+            w.setEquipment(eq);
+        }
         if (dto.assigneeId() != null) w.setAssignee(
                 userRepo.findById(dto.assigneeId()).orElseThrow(() -> new NotFoundException("Assignee not found")));
         if (dto.dueDate() != null) w.setDueDate(dto.dueDate());
@@ -97,7 +121,9 @@ public class WorkOrderService {
     }
 
     public WorkOrderDto moveStatus(UUID id, String newStatus) {
+        UUID orgId = TenantContext.requireOrg();
         WorkOrder w = repo.findById(id).orElseThrow(() -> new NotFoundException("Work order not found"));
+        ensureSameOrg(w, orgId);
         if (newStatus == null || newStatus.isBlank()) throw new BusinessRuleException("Missing status");
         WorkOrder.Status target = WorkOrder.Status.valueOf(newStatus);
         if (!WorkOrderTransitions.isAllowed(w.getStatus(), target)) {
@@ -117,8 +143,10 @@ public class WorkOrderService {
 
     @Transactional(readOnly = true)
     public WorkOrderDto get(UUID id) {
-        return repo.findById(id).map(WorkOrderDto::from)
-                .orElseThrow(() -> new NotFoundException("Work order not found"));
+        UUID orgId = TenantContext.requireOrg();
+        WorkOrder w = repo.findById(id).orElseThrow(() -> new NotFoundException("Work order not found"));
+        ensureSameOrg(w, orgId);
+        return WorkOrderDto.from(w);
     }
 
     @Transactional(readOnly = true)
@@ -133,6 +161,7 @@ public class WorkOrderService {
                                    LocalDate dueFrom,
                                    LocalDate dueTo,
                                    Boolean overdueOnly) {
+        UUID orgId = TenantContext.requireOrg();
         Specification<WorkOrder> spec = and(
                 ilikeAny(q, "woNumber", "title", "description"),
                 eqEnum("status", status),
@@ -149,7 +178,8 @@ public class WorkOrderService {
                                 cb.lessThan(root.get("dueDate"), LocalDate.now()),
                                 cb.notEqual(root.get("status"), WorkOrder.Status.DONE),
                                 cb.notEqual(root.get("status"), WorkOrder.Status.CANCELLED))
-                        : alwaysTrue()
+                        : alwaysTrue(),
+                eq("organization.id", orgId)  // <-- TENANT FILTER
         );
         Page<WorkOrder> page = repo.findAll(spec, pageable);
         return page.map(WorkOrderDto::from);
@@ -157,30 +187,46 @@ public class WorkOrderService {
 
     @Transactional(readOnly = true)
     public Map<String, java.util.List<WorkOrderDto>> board() {
+        UUID orgId = TenantContext.requireOrg();
         Map<String, java.util.List<WorkOrderDto>> result = new LinkedHashMap<>();
         for (WorkOrder.Status s : WorkOrder.Status.values()) {
-            result.put(s.name(), repo.findByStatus(s).stream().map(WorkOrderDto::from).toList());
+            result.put(s.name(), repo.findByStatusAndOrganization_Id(s, orgId).stream()
+                    .map(WorkOrderDto::from).toList());
         }
         return result;
     }
 
     @Transactional(readOnly = true)
     public Map<String, Long> statusCounts() {
+        UUID orgId = TenantContext.requireOrg();
         Map<String, Long> out = new LinkedHashMap<>();
-        for (Object[] o : repo.countByStatus()) out.put(((WorkOrder.Status) o[0]).name(), (Long) o[1]);
+        for (Object[] o : repo.countByStatusInOrg(orgId)) {
+            out.put(((WorkOrder.Status) o[0]).name(), (Long) o[1]);
+        }
         return out;
     }
 
     @Transactional(readOnly = true)
     public Map<String, Long> priorityCounts() {
+        UUID orgId = TenantContext.requireOrg();
         Map<String, Long> out = new LinkedHashMap<>();
-        for (Object[] o : repo.countByPriority()) out.put(((WorkOrder.Priority) o[0]).name(), (Long) o[1]);
+        for (Object[] o : repo.countByPriorityInOrg(orgId)) {
+            out.put(((WorkOrder.Priority) o[0]).name(), (Long) o[1]);
+        }
         return out;
     }
 
     public void delete(UUID id) {
-        if (!repo.existsById(id)) throw new NotFoundException("Work order not found");
-        repo.deleteById(id);
+        UUID orgId = TenantContext.requireOrg();
+        WorkOrder w = repo.findById(id).orElseThrow(() -> new NotFoundException("Work order not found"));
+        ensureSameOrg(w, orgId);
+        repo.delete(w);
+    }
+
+    private void ensureSameOrg(WorkOrder w, UUID orgId) {
+        if (w.getOrganization() == null || !w.getOrganization().getId().equals(orgId)) {
+            throw new NotFoundException("Work order not found");
+        }
     }
 
     private String generateWoNumber() {

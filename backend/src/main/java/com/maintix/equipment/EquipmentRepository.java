@@ -15,12 +15,19 @@ public interface EquipmentRepository extends JpaRepository<Equipment, UUID>,
     List<Equipment> findByStatus(Equipment.Status status);
     long countByDepartment_Id(UUID departmentId);
     boolean existsByAssetTagIgnoreCase(String assetTag);
+    long countByOrganization_Id(UUID organizationId);
 
     @Query("select e.status, count(e) from Equipment e group by e.status")
     List<Object[]> countByStatus();
 
     @Query("select e.category, count(e) from Equipment e group by e.category")
     List<Object[]> countByCategory();
+
+    @Query("select e.status, count(e) from Equipment e where e.organization.id = :orgId group by e.status")
+    List<Object[]> countByStatusInOrg(UUID orgId);
+
+    @Query("select e.category, count(e) from Equipment e where e.organization.id = :orgId group by e.category")
+    List<Object[]> countByCategoryInOrg(UUID orgId);
 
     /**
      * Top equipment by work order volume, joined for real (no mock).
@@ -29,10 +36,21 @@ public interface EquipmentRepository extends JpaRepository<Equipment, UUID>,
             select e.id, e.assetTag, e.name, count(w.id)
             from Equipment e
             left join com.maintix.workorder.WorkOrder w on w.equipment = e
+            where e.organization.id = :orgId
             group by e.id, e.assetTag, e.name
             order by count(w.id) desc
             """)
-    List<Object[]> topByWorkOrderCount(Pageable pageable);
+    List<Object[]> topByWorkOrderCountInOrg(UUID orgId, Pageable pageable);
+
+    /**
+     * Public lookup by asset tag — used by QR-reporting page.
+     * Returns equipment info that is safe to expose publicly (name, location, status only).
+     */
+    @Query("""
+            select e from Equipment e
+            where e.assetTag = :assetTag
+            """)
+    java.util.Optional<Equipment> findByAssetTagIgnoreCase(@org.springframework.data.repository.query.Param("assetTag") String assetTag);
 
     /** Cost grouped by year-month for completed work orders. */
     @Query("""

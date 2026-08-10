@@ -11,7 +11,6 @@ import org.springframework.stereotype.Component;
 
 import java.sql.Timestamp;
 import java.time.Instant;
-import java.util.UUID;
 
 /**
  * Minimal bootstrap seed using raw JDBC to bypass Hibernate's optimistic-locking
@@ -29,12 +28,14 @@ public class DataSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         Integer userCount = jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class);
-        Integer deptCount = jdbc.queryForObject("SELECT COUNT(*) FROM departments", Integer.class);
         if (userCount != null && userCount > 0) {
             log.info("Seed skipped — users already present ({}).", userCount);
             return;
         }
         log.info("Seeding departments + users via JDBC ...");
+
+        // Default organization created by V4 migration.
+        String defaultOrgId = "00000000-0000-0000-0000-000000000001";
 
         String factory     = "11111111-1111-1111-1111-111111111111";
         String maintenance = "33333333-3333-3333-3333-333333333333";
@@ -44,30 +45,30 @@ public class DataSeeder implements ApplicationRunner {
 
         Timestamp now = Timestamp.from(Instant.now());
 
-        // Use CAST(? AS uuid) for all UUID parameters.
-        jdbc.update("INSERT INTO departments (id, name, description, location, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, ?, ?, ?, ?, 0)",
+        // Departments — all assigned to default organization
+        jdbc.update("INSERT INTO departments (id, name, description, location, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
                 factory, "Factory (Main Facility)", "Main manufacturing facility", "Hanoi, VN",
-                124, 1248, "domain", now, now);
+                124, 1248, "domain", defaultOrgId, now, now);
 
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                "22222222-2222-2222-2222-222222222222", "Production", factory, 58, 420, "conveyor_belt", now, now);
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                maintenance, "Maintenance", factory, 22, 0, "build", now, now);
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                electrical, "Electrical", maintenance, 8, 0, "electrical_services", now, now);
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                mechanical, "Mechanical", maintenance, 10, 0, "settings", now, now);
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                "66666666-6666-6666-6666-666666666666", "Quality Assurance", factory, 12, 36, "verified", now, now);
-        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, ?, ?, 0)",
-                "77777777-7777-7777-7777-777777777777", "Logistics", factory, 32, 120, "local_shipping", now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                "22222222-2222-2222-2222-222222222222", "Production", factory, 58, 420, "conveyor_belt", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                maintenance, "Maintenance", factory, 22, 0, "build", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                electrical, "Electrical", maintenance, 8, 0, "electrical_services", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                mechanical, "Mechanical", maintenance, 10, 0, "settings", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                "66666666-6666-6666-6666-666666666666", "Quality Assurance", factory, 12, 36, "verified", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO departments (id, name, parent_id, employee_count, equipment_count, icon, organization_id, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, CAST(? AS uuid), ?, ?, ?, CAST(? AS uuid), ?, ?, 0)",
+                logistics, "Logistics", factory, 32, 120, "local_shipping", defaultOrgId, now, now);
 
         String adminPwd = encoder.encode("Admin@123");
         String mgrPwd   = encoder.encode("Manager@123");
@@ -75,33 +76,34 @@ public class DataSeeder implements ApplicationRunner {
         String whsePwd  = encoder.encode("Warehouse@123");
         String empPwd   = encoder.encode("Employee@123");
 
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+        // Users — all assigned to default organization
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "admin@maintix.io", adminPwd, "Admin User", "ADMIN",
-                maintenance, "System Administrator", now, now);
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                maintenance, "System Administrator", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb", "manager@maintix.io", mgrPwd, "Sarah Johnson", "MANAGER",
-                maintenance, "Maintenance Manager", now, now);
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                maintenance, "Maintenance Manager", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "cccccccc-cccc-cccc-cccc-cccccccccccc", "tech@maintix.io", techPwd, "Mike Chen", "TECHNICIAN",
-                electrical, "Senior Technician", now, now);
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                electrical, "Senior Technician", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "dddddddd-dddd-dddd-dddd-dddddddddddd", "tech2@maintix.io", techPwd, "Lisa Park", "TECHNICIAN",
-                mechanical, "Mechanical Technician", now, now);
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                mechanical, "Mechanical Technician", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee", "warehouse@maintix.io", whsePwd, "David Tran", "WAREHOUSE_STAFF",
-                logistics, "Warehouse Supervisor", now, now);
-        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, active, created_at, updated_at, version) "
-                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, TRUE, ?, ?, 0)",
+                logistics, "Warehouse Supervisor", defaultOrgId, now, now);
+        jdbc.update("INSERT INTO users (id, email, password_hash, full_name, role, department_id, job_title, organization_id, active, created_at, updated_at, version) "
+                  + "VALUES (CAST(? AS uuid), ?, ?, ?, ?, CAST(? AS uuid), ?, CAST(? AS uuid), TRUE, ?, ?, 0)",
                 "ffffffff-ffff-ffff-ffff-ffffffffffff", "employee@maintix.io", empPwd, "Anna Le", "EMPLOYEE",
-                factory, "Production Operator", now, now);
+                factory, "Production Operator", defaultOrgId, now, now);
 
         Integer u = jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class);
         Integer d = jdbc.queryForObject("SELECT COUNT(*) FROM departments", Integer.class);
-        log.info("Seed complete: {} users / {} departments.", u, d);
+        log.info("Seed complete: {} users / {} departments in default organization.", u, d);
     }
 }

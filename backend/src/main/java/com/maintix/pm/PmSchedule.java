@@ -1,6 +1,7 @@
 package com.maintix.pm;
 
 import com.maintix.equipment.Equipment;
+import com.maintix.organization.Organization;
 import com.maintix.user.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -14,7 +15,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "pm_schedules", indexes = {
     @Index(name = "idx_pm_next", columnList = "next_due_at"),
-    @Index(name = "idx_pm_equip", columnList = "equipment_id")
+    @Index(name = "idx_pm_equip", columnList = "equipment_id"),
+    @Index(name = "idx_pm_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class PmSchedule {
@@ -35,6 +37,10 @@ public class PmSchedule {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "assignee_id")
     private User assignee;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

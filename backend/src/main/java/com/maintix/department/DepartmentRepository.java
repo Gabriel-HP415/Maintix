@@ -11,6 +11,9 @@ public interface DepartmentRepository extends JpaRepository<Department, UUID>,
 
     List<Department> findByParent_Id(UUID parentId);
     List<Department> findByParentIsNull();
+    List<Department> findByOrganization_Id(UUID organizationId);
     long countByParent_Id(UUID parentId);
     boolean existsByNameIgnoreCaseAndParent_Id(String name, UUID parentId);
+    boolean existsByNameIgnoreCaseAndOrganization_IdAndParent_Id(String name, UUID orgId, UUID parentId);
+    boolean existsByNameIgnoreCaseAndOrganization_IdAndParent_IsNull(String name, UUID orgId);
 }

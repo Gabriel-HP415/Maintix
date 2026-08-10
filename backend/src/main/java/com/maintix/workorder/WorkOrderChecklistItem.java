@@ -1,5 +1,6 @@
 package com.maintix.workorder;
 
+import com.maintix.organization.Organization;
 import com.maintix.user.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -36,6 +37,10 @@ public class WorkOrderChecklistItem {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "done_by")
     private User doneBy;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @CreationTimestamp
     @Column(name = "created_at", nullable = false, updatable = false)

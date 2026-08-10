@@ -1,6 +1,7 @@
 package com.maintix.workorder;
 
 import com.maintix.equipment.Equipment;
+import com.maintix.organization.Organization;
 import com.maintix.user.User;
 import jakarta.persistence.*;
 import lombok.*;
@@ -15,7 +16,8 @@ import java.util.UUID;
 @Table(name = "work_orders", indexes = {
     @Index(name = "idx_wo_status", columnList = "status"),
     @Index(name = "idx_wo_equip", columnList = "equipment_id"),
-    @Index(name = "idx_wo_assignee", columnList = "assignee_id")
+    @Index(name = "idx_wo_assignee", columnList = "assignee_id"),
+    @Index(name = "idx_wo_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class WorkOrder {
@@ -55,6 +57,13 @@ public class WorkOrder {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reporter_id")
     private User reporter;
+
+    /**
+     * The organization this work order belongs to (tenant isolation).
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @Column(name = "due_date")
     private LocalDate dueDate;

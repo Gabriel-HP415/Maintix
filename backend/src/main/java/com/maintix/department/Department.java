@@ -1,5 +1,6 @@
 package com.maintix.department;
 
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -11,11 +12,13 @@ import java.util.UUID;
 @Entity
 @Table(name = "departments", indexes = {
     @Index(name = "idx_dept_parent", columnList = "parent_id"),
-    @Index(name = "idx_dept_manager", columnList = "manager_id")
+    @Index(name = "idx_dept_manager", columnList = "manager_id"),
+    @Index(name = "idx_dept_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Department {
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false, length = 150)
@@ -33,6 +36,13 @@ public class Department {
 
     @Column(name = "manager_id")
     private UUID managerId;
+
+    /**
+     * The organization this department belongs to.
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
 
     @Column(name = "employee_count")
     private Integer employeeCount;

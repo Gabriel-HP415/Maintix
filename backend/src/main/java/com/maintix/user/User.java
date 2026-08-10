@@ -1,6 +1,7 @@
 package com.maintix.user;
 
 import com.maintix.department.Department;
+import com.maintix.organization.Organization;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -12,7 +13,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "users", indexes = {
     @Index(name = "idx_users_email", columnList = "email", unique = true),
-    @Index(name = "idx_users_dept", columnList = "department_id")
+    @Index(name = "idx_users_dept", columnList = "department_id"),
+    @Index(name = "idx_users_org", columnList = "organization_id")
 })
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class User {
@@ -43,6 +45,14 @@ public class User {
     @JoinColumn(name = "department_id")
     private Department department;
 
+    /**
+     * The organization this user belongs to.
+     * Every user must have exactly one organization (tenant isolation).
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organization_id", nullable = false)
+    private Organization organization;
+
     @Column(name = "job_title", length = 80)
     private String jobTitle;
 
@@ -58,7 +68,7 @@ public class User {
     private Instant updatedAt;
 
     /**
-     * Five-role RBAC model aligned with the business workflow in tongquanduandanglam.txt.
+     * Five-role RBAC model aligned with the business workflow.
      * <ul>
      *   <li>{@link #ADMIN}            — Super Admin: system config, user/role management, backup, audit log.</li>
      *   <li>{@link #MANAGER}          — Maintenance Manager: equipment CRUD, assign technicians, approve work.</li>

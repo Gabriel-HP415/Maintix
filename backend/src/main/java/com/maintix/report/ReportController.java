@@ -2,6 +2,7 @@ package com.maintix.report;
 
 import com.maintix.equipment.EquipmentRepository;
 import com.maintix.inventory.InventoryPartRepository;
+import com.maintix.tenant.TenantContext;
 import com.maintix.workorder.WorkOrderRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,6 +13,7 @@ import java.math.BigDecimal;
 import java.time.*;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/reports")
@@ -27,23 +29,24 @@ public class ReportController {
     }
 
     @GetMapping("/overview")
-    @Operation(summary = "High-level KPI overview (real data)")
+    @Operation(summary = "High-level KPI overview (real data, scoped to current org)")
     public Map<String, Object> overview() {
+        UUID orgId = TenantContext.requireOrg();
         Map<String, Long> equipmentByStatus = new LinkedHashMap<>();
-        for (Object[] o : equipRepo.countByStatus()) {
+        for (Object[] o : equipRepo.countByStatusInOrg(orgId)) {
             equipmentByStatus.put(((com.maintix.equipment.Equipment.Status) o[0]).name(), (Long) o[1]);
         }
         Map<String, Long> workByPriority = new LinkedHashMap<>();
-        for (Object[] o : woRepo.countByPriority()) {
+        for (Object[] o : woRepo.countByPriorityInOrg(orgId)) {
             workByPriority.put(((com.maintix.workorder.WorkOrder.Priority) o[0]).name(), (Long) o[1]);
         }
         return Map.of(
                 "equipmentByStatus", equipmentByStatus,
                 "workOrderByPriority", workByPriority,
-                "totalEquipment", equipRepo.count(),
-                "totalWorkOrders", woRepo.count(),
-                "totalParts", partRepo.count(),
-                "lowStockCount", partRepo.lowStockCount()
+                "totalEquipment", equipRepo.countByOrganization_Id(orgId),
+                "totalWorkOrders", woRepo.countByOrganization_Id(orgId),
+                "totalParts", partRepo.countByOrganization_Id(orgId),
+                "lowStockCount", partRepo.lowStockCountInOrg(orgId)
         );
     }
 
@@ -103,9 +106,14 @@ public class ReportController {
     }
 
     @GetMapping("/top-failing-equipment")
-    @Operation(summary = "Equipment with most work orders (real GROUP BY)")
+    @Operation(summary = "Equipment with most work orders (real GROUP BY, scoped to current org)")
     public List<Map<String, Object>> topFailing() {
-        List<Object[]> rows = equipRepo.topByWorkOrderCount(PageRequest.of(0, 5));
+        UUID orgId = TenantContext.getCurrentOrganizationId();
+        if (orgId == null) {
+            // No tenant context — return empty to avoid leaking across orgs
+            return List.of();
+        }
+        List<Object[]> rows = equipRepo.topByWorkOrderCountInOrg(orgId, PageRequest.of(0, 5));
         List<Map<String, Object>> out = new ArrayList<>();
         for (Object[] r : rows) {
             out.add(Map.of(

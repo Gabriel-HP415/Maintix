@@ -46,7 +46,34 @@ public final class Specs {
 
     public static <T> Specification<T> eq(String field, Object value) {
         if (value == null) return alwaysTrue();
-        return (root, q, cb) -> cb.equal(root.get(field), value);
+        return (root, q, cb) -> {
+            jakarta.persistence.criteria.Expression<?> p = pathFor(root, field);
+            return cb.equal(p, value);
+        };
+    }
+
+    /**
+     * Resolve a JPA path from a dotted field name like "organization.id".
+     * Goes through join() to handle nested @ManyToOne relations, falling
+     * back to get() for plain attributes.
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    private static jakarta.persistence.criteria.Expression<?> pathFor(
+            jakarta.persistence.criteria.Root<?> root, String field) {
+        if (field == null || !field.contains(".")) {
+            return root.get(field);
+        }
+        String[] parts = field.split("\\.");
+        jakarta.persistence.criteria.From<?, ?> from = root;
+        jakarta.persistence.criteria.Expression<?> expr = null;
+        for (int i = 0; i < parts.length; i++) {
+            if (i == parts.length - 1) {
+                expr = from.get(parts[i]);
+            } else {
+                from = from.join(parts[i], jakarta.persistence.criteria.JoinType.INNER);
+            }
+        }
+        return expr;
     }
 
     public static <T> Specification<T> in(String field, Collection<?> values) {
