@@ -14,7 +14,7 @@ interface Overview {
   lowStockCount: number;
 }
 
-export default function DashboardPage() {
+export default function AdminDashboardPage() {
   const overview = useQuery({ queryKey: ["reports", "overview"], queryFn: async () => (await api.get<Overview>("/reports/overview")).data });
   const recent = useQuery({ queryKey: ["work-orders", "recent"], queryFn: async () => (await api.get<{ content: WorkOrderDto[] }>("/work-orders?size=6&page=0&sort=updatedAt,desc")).data });
   const overdue = useQuery({ queryKey: ["work-orders", "overdue-dash"], queryFn: async () => (await api.get<{ content: WorkOrderDto[] }>("/work-orders?status=SCHEDULED&status=IN_PROGRESS&status=REVIEW&overdueOnly=true&size=4&sort=dueDate,asc")).data });

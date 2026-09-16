@@ -7,29 +7,105 @@ type NavItem = { to: string; label: string; icon: string; roles?: Role[]; sub?: 
 
 // Navigation is role-aware: each item declares which roles can see it. If
 // `roles` is omitted the item is visible to everyone authenticated.
+
 const navItems: NavItem[] = [
+  // ==================== 3 WORKFLOWS ====================
+
+  // Dashboard: tất cả user đã đăng nhập
   { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
-  { to: "/equipment", label: "Equipment", icon: "precision_manufacturing" },
-  { to: "/maintenance", label: "Maintenance", icon: "build" },
-  { to: "/work-orders", label: "Work Orders", icon: "assignment" },
+
+  // ==================== ADMIN + MANAGER + TECHNICIAN ====================
+
   {
-    to: "/inventory", label: "Inventory", icon: "inventory_2",
+    to: "/equipment",
+    label: "Equipment",
+    icon: "precision_manufacturing",
+    roles: ["ADMIN", "MANAGER", "TECHNICIAN"],
+  },
+
+  {
+    to: "/maintenance",
+    label: "Maintenance",
+    icon: "build",
+    roles: ["ADMIN", "MANAGER", "TECHNICIAN"],
+  },
+
+  // ==================== WORK ORDERS ====================
+
+  {
+    to: "/work-orders",
+    label: "Work Orders",
+    icon: "assignment",
+    roles: ["ADMIN", "MANAGER", "TECHNICIAN", "EMPLOYEE"],
+  },
+
+  // ==================== INVENTORY ====================
+
+  {
+    to: "/inventory",
+    label: "Inventory",
+    icon: "inventory_2",
     roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF", "TECHNICIAN"],
     sub: [
-      { to: "/inventory", label: "Spare Parts", icon: "inventory_2",
-        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF", "TECHNICIAN"] },
-      { to: "/purchase-orders", label: "Purchase Orders", icon: "receipt_long",
-        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"] },
-      { to: "/suppliers", label: "Suppliers", icon: "store",
-        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"] },
+      {
+        to: "/inventory",
+        label: "Spare Parts",
+        icon: "inventory_2",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF", "TECHNICIAN"],
+      },
+      {
+        to: "/purchase-orders",
+        label: "Purchase Orders",
+        icon: "receipt_long",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"],
+      },
+      {
+        to: "/suppliers",
+        label: "Suppliers",
+        icon: "store",
+        roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"],
+      },
     ],
   },
-  { to: "/departments", label: "Departments", icon: "groups",
-    roles: ["ADMIN", "MANAGER"] },
-  { to: "/users", label: "Employees", icon: "badge",
-    roles: ["ADMIN", "MANAGER"] },
-  { to: "/reports", label: "Reports", icon: "analytics",
-    roles: ["ADMIN", "MANAGER"] },
+
+  // ==================== ADMIN WORKFLOW ====================
+
+  {
+    to: "/departments",
+    label: "Departments",
+    icon: "groups",
+    roles: ["ADMIN", "MANAGER"],
+  },
+
+  {
+    to: "/users",
+    label: "Employees",
+    icon: "badge",
+    roles: ["ADMIN"],
+  },
+
+  {
+    to: "/reports",
+    label: "Reports",
+    icon: "analytics",
+    roles: ["ADMIN", "MANAGER"],
+  },
+
+  {
+    to: "/inventory-dashboard",
+    label: "Inventory Dashboard",
+    icon: "dashboard",
+    roles: ["ADMIN", "MANAGER", "WAREHOUSE_STAFF"],
+  },
+
+  // ==================== TECHNICIAN ====================
+
+  {
+    to: "/pm-calendar",
+    label: "PM Calendar",
+    icon: "calendar_month",
+    roles: ["ADMIN", "MANAGER", "TECHNICIAN"],
+  },
 ];
 
 const bottomNav = [
@@ -77,15 +153,24 @@ export default function AppLayout() {
           </div>
         </div>
 
+        
         <div className="p-4">
-          <button
-            onClick={() => navigate("/work-orders")}
-            className="w-full bg-primary-container hover:bg-primary-hover text-on-primary font-button text-button py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors active:scale-95 duration-150 shadow-sm"
-          >
-            <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>add</span>
-            New Work Order
-          </button>
-        </div>
+  {user?.role !== "WAREHOUSE_STAFF" && (
+    <button
+      onClick={() => navigate("/work-orders")}
+      className="w-full bg-primary-container hover:bg-primary-hover text-on-primary font-button text-button py-2 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors active:scale-95 duration-150 shadow-sm"
+    >
+      <span
+        className="material-symbols-outlined"
+        style={{ fontVariationSettings: "'FILL' 1" }}
+      >
+        add
+      </span>
+
+      {user?.role === "EMPLOYEE" ? "Report Failure" : "New Work Order"}
+    </button>
+  )}
+</div>
 
         <nav className="flex-1 overflow-y-auto py-2">
           <ul className="space-y-1">

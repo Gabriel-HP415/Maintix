@@ -1,12 +1,16 @@
 import { FormEvent, useState } from "react";
 import { useNavigate, useLocation, Navigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
-
 export default function LoginPage() {
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation() as any;
-  const from = location.state?.from?.pathname || "/dashboard";
+  const requestedPath = location.state?.from?.pathname;
+
+const from =
+  requestedPath && requestedPath !== "/dashboard"
+    ? requestedPath
+    : "/";
 
   const [email, setEmail] = useState("admin@maintix.io");
   const [password, setPassword] = useState("Admin@123");
