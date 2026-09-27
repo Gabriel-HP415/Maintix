@@ -6,6 +6,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.io.Serializable;
 import java.time.Instant;
 import java.util.UUID;
 
@@ -25,7 +26,10 @@ public record UserDto(
         /** Organization this user belongs to — used in JWT for tenant isolation. */
         UUID organizationId,
         String organizationName
-) {
+) implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
     public static UserDto from(User u) {
         Department d = safeDepartment(u);
         Organization org = safeOrganization(u);

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 
 const features = [
   { icon: "construction", title: "Equipment", desc: "Centralize all asset data, history, and manuals in one secure location." },
@@ -19,8 +20,55 @@ const howItWorks = [
 ];
 
 export default function LandingPage() {
+  const { user } = useAuth();
   return (
-    <div>
+    <div className="min-h-screen bg-surface-bright text-on-surface font-body-md text-body-md">
+      {/* ==================== TOP BAR ==================== */}
+      <header className="sticky top-0 z-40 backdrop-blur bg-surface-bright/85 border-b border-outline-variant">
+        <div className="max-w-container-max mx-auto px-lg py-md flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-sm">
+            <div className="w-9 h-9 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+              <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                build_circle
+              </span>
+            </div>
+            <span className="font-headline-sm text-headline-sm text-on-surface">Maintix</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-lg">
+            <Link to="/features" className="text-on-surface-variant hover:text-on-surface transition-colors">Features</Link>
+            <Link to="/pricing" className="text-on-surface-variant hover:text-on-surface transition-colors">Pricing</Link>
+            <Link to="/faq" className="text-on-surface-variant hover:text-on-surface transition-colors">FAQ</Link>
+          </nav>
+
+          <div className="flex items-center gap-sm">
+            {user ? (
+              <Link
+                to="/dashboard"
+                className="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors"
+              >
+                Go to Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  className="text-on-surface-variant hover:text-on-surface px-md py-sm rounded-full font-label-md text-label-md transition-colors"
+                >
+                  Sign In
+                </Link>
+                <Link
+                  to="/register"
+                  className="bg-primary text-on-primary px-lg py-sm rounded-full font-label-md text-label-md hover:bg-primary-container transition-colors shadow-sm"
+                >
+                  Start Free Trial
+                </Link>
+              </>
+            )}
+          </div>
+        </div>
+      </header>
+
       {/* Hero */}
       <section className="py-xxl px-lg max-w-container-max mx-auto text-center md:text-left grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
         <div>
@@ -121,6 +169,49 @@ export default function LandingPage() {
           </Link>
         </div>
       </section>
+
+      {/* ==================== FOOTER ==================== */}
+      <footer className="border-t border-outline-variant bg-surface-container-lowest">
+        <div className="max-w-container-max mx-auto px-lg py-xl grid grid-cols-1 md:grid-cols-4 gap-lg">
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-sm mb-sm">
+              <div className="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>
+                  build_circle
+                </span>
+              </div>
+              <span className="font-headline-sm text-headline-sm text-on-surface">Maintix</span>
+            </div>
+            <p className="text-on-surface-variant max-w-md">
+              The CMMS platform that centralizes equipment, maintenance, spare parts, and performance for modern maintenance teams.
+            </p>
+          </div>
+
+          <div>
+            <h5 className="font-label-lg text-label-lg text-on-surface mb-sm">Product</h5>
+            <ul className="space-y-xs text-on-surface-variant">
+              <li><Link to="/features" className="hover:text-on-surface">Features</Link></li>
+              <li><Link to="/pricing" className="hover:text-on-surface">Pricing</Link></li>
+              <li><Link to="/faq" className="hover:text-on-surface">FAQ</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-label-lg text-label-lg text-on-surface mb-sm">Account</h5>
+            <ul className="space-y-xs text-on-surface-variant">
+              <li><Link to="/login" className="hover:text-on-surface">Sign In</Link></li>
+              <li><Link to="/register" className="hover:text-on-surface">Start Free Trial</Link></li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-outline-variant">
+          <div className="max-w-container-max mx-auto px-lg py-md flex flex-col md:flex-row items-center justify-between gap-sm text-on-surface-variant">
+            <p>© {new Date().getFullYear()} Maintix. All rights reserved.</p>
+            <p>Built for maintenance teams that keep operations running.</p>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -2,6 +2,8 @@ import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import AppLayout from "@/layouts/AppLayout";
 import LoginPage from "@/pages/LoginPage";
+import RegisterPage from "@/pages/RegisterPage";
+import LandingPage from "@/pages/LandingPage";
 import AdminDashboardPage from "@/pages/AdminDashBoardPage";
 import TechnicianDashboardPage from "@/pages/TechnicianDashboardPage";
 import UserDashboardPage from "@/pages/UserDashboardPage";
@@ -110,20 +112,54 @@ function RoleHome() {
   }
 }
 
+/*
+ * GuestHome:
+ *   - Chưa đăng nhập → hiển thị Landing (trang marketing giới thiệu + Đăng ký / Đăng nhập)
+ *   - Đã đăng nhập → phân luồng theo role vào dashboard tương ứng
+ *
+ * Đặt NGOÀI <Protected> để khách vãn lai có thể truy cập / và thấy Landing.
+ */
+function GuestHome() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="h-screen w-screen flex items-center justify-center bg-background">
+        <span className="material-symbols-outlined text-primary-container text-5xl animate-spin">
+          progress_activity
+        </span>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return <LandingPage />;
+  }
+
+  return <RoleHome />;
+}
+
 export default function App() {
   return (
     <Routes>
       {/* ==================== PUBLIC ==================== */}
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
       {/* QR vẫn giữ nguyên */}
       <Route path="/qr/equipment/:id" element={<EquipmentDetailPage />} />
 
+      {/* ==================== GUEST HOME ==================== */}
+      {/* Đặt NGOÀI Protected để khách chưa đăng nhập có thể truy cập Landing.
+          Nếu đã đăng nhập, GuestHome sẽ tự chuyển vào dashboard theo role. */}
+      <Route path="/" element={<GuestHome />} />
+
       {/* ==================== PROTECTED ==================== */}
       <Route element={<Protected><AppLayout /></Protected>}>
 
-        {/* ==================== ROOT ==================== */}
-        <Route path="/" element={<RoleHome />} />
+        {/* ==================== ROLE-BASED HOMES ==================== */}
+        {/* Sau khi đăng nhập, người dùng có thể vào /dashboard để phân luồng */}
+        <Route path="/dashboard" element={<RoleHome />} />
 
         {/* ================================================== */}
         {/*                    3 WORKFLOW                      */}
@@ -347,9 +383,7 @@ export default function App() {
           }
         />
 
-        {/* ==================== LEGACY ==================== */}
-        {/* Giữ /dashboard để link cũ không bị lỗi */}
-        <Route path="/dashboard" element={<RoleHome />} />
+        {/* LEGACY: /dashboard đã được đặt public ở trên để RoleHome phân luồng khi đã login */}
       </Route>
 
       {/* ==================== UNKNOWN ROUTE ==================== */}

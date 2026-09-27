@@ -12,7 +12,7 @@ const navItems: NavItem[] = [
   // ==================== 3 WORKFLOWS ====================
 
   // Dashboard: tất cả user đã đăng nhập
-  { to: "/dashboard", label: "Dashboard", icon: "dashboard" },
+  { to: "/admin", label: "Dashboard", icon: "dashboard" },
 
   // ==================== ADMIN + MANAGER + TECHNICIAN ====================
 
